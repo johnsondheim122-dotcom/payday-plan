@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="26"><head><meta charset="utf-8">
+<html lang="en" data-v="27"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -662,9 +662,9 @@ let autoDone=false;function autoLog(){if(autoDone||!ready)return;autoDone=true;
  const nx=day(new Date(Date.now()+864e5));for(const r of P.rec||[])for(const d of recOcc(r,r.since,nx))if(!recLogged(r,d)){const sp={id:'r'+r.id+d.replace(/-/g,''),amt:r.amt,what:r.cat||'Subscriptions',note:r.name,ts:+at(d)+12*36e5,day:d,rid:r.id};add(sp);note('Logged bill: '+named(sp),{k:'add',x:sp})}}
 function goalsDraw(c){const G=P.goals||[3000,5000,8000,10000],w=Math.max(0,c.worth);let nxt=null;
  const near=g=>{const k=c.rows.findIndex(x=>x[1]>=g);if(k<1)return null;const p=c.rows[k-1];return p[1]>=g*.9&&p[1]<g?{d:p[0],v:Math.floor(p[1]/10)*10,hd:c.rows[k][0]}:null};
- $('gl').replaceChildren(...G.map((g,i)=>{const done=c.worth>=g,hit=c.rows.find(x=>x[1]>=g),nr=done?null:near(g),prev=i?G[i-1]:0;if(!done&&!nxt)nxt={g,hit,nr};
+ $('gl').replaceChildren(...G.map((g,i)=>{const done=c.worth>=g,hit=c.rows.find(x=>x[1]>=g),nr=done?null:near(g),prev=i?G[i-1]:0,bf=hit?c.rows[c.rows.indexOf(hit)-1]:null;if(!done&&!nxt)nxt={g,hit,nr};
   const d=el('div','g'+(done?' done':nxt&&nxt.g===g?' nx':'')),r=el('div','gr'),a=el('span','ga num',usd(g)),t=el('span','gd');
-  t.append(el('b','',done?'Done':nr?'About '+usd(nr.v)+' by '+nice(nr.d):hit?'Expected '+nice(hit[0]):'Not on pace yet'),el('small','',done?'':nr?'Over '+usd(g)+' on '+nice(nr.hd):usd(Math.round(g-w))+' to go'));r.append(a,t);
+  t.append(el('b','',done?'Done':nr?'About '+usd(nr.v)+' by '+nice(nr.d):hit?'Expected '+nice(hit[0]):'Not on pace yet'),el('small','',done?'':nr?'Over '+usd(g)+' on '+nice(nr.hd):bf&&bf[1]>prev?'('+usd(Math.floor(bf[1]/10)*10)+' by '+nice(bf[0])+')':usd(Math.round(g-w))+' to go'));r.append(a,t);
   const b=el('div','gb'),f=el('i');f.style.width=Math.min(100,Math.max(0,(w-prev)/(g-prev)*100))+'%';b.append(f);d.append(r,b);return d}));
  $('gl-s').textContent=nxt?(nxt.nr?'~'+usd(nxt.nr.v)+' by '+nice(nxt.nr.d):nxt.hit?'Next: '+usd(nxt.g)+' by '+nice(nxt.hit[0]):'Next: '+usd(nxt.g)):'All done'}
 function billsDraw(){const R=P.rec||[],t=day();
