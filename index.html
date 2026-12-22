@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="28"><head><meta charset="utf-8">
+<html lang="en" data-v="29"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -59,7 +59,7 @@ input,select{background:var(--up);padding:0 14px;-webkit-appearance:none;appeara
 <div class="tiles"><section class="card"><p class="mut">Under-limit streak</p><div id="i-st" class="tv num">0</div><p class="mut" id="i-sts" style="font-size:13px"></p></section><section class="card"><p class="mut">Daily average</p><div id="i-avg" class="tv num">$0</div><p class="mut" id="i-avgs" style="font-size:13px"></p></section></div>
 <section class="card"><h2>By day of the week</h2><p class="mut" style="margin-top:2px">Average over the last 8 weeks</p><div id="i-dow" class="dow"></div></section>
 <section class="card"><h2>Top this pay period</h2><div id="i-tl"></div><p class="mut" id="i-big" style="margin-top:12px"></p></section>
-<section class="card"><h2>Move-out goal</h2><div class="row" style="margin-top:10px;justify-content:flex-start;gap:16px"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="flex:none"><circle cx="42" cy="42" r="36" fill="none" stroke="#262626" stroke-width="8"/><circle id="i-rf" cx="42" cy="42" r="36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 42 42)"/></svg><div><div id="i-gp" class="tv num">0%</div><p class="mut" id="i-gs" style="font-size:14px"></p></div></div></section>
+<section class="card"><h2>Move-out goal</h2><div class="row" style="margin-top:10px;justify-content:flex-start;gap:16px"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="flex:none"><circle cx="42" cy="42" r="36" fill="none" stroke="#262626" stroke-width="8"/><circle id="i-rf" cx="42" cy="42" r="36" fill="none" stroke="#30d158" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 42 42)"/></svg><div><div id="i-gp" class="tv num">0%</div><p class="mut" id="i-gs" style="font-size:14px"></p></div></div></section>
 </div>
 <div id="v-graph" role="tabpanel" aria-labelledby="t-graph" hidden><header><h1>Graph</h1></header>
 <style>.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;padding:4px;margin-top:12px}.seg button{background:none;border-radius:12px;color:var(--mut)}.seg [aria-pressed=true]{background:#3a3a3f;color:#fff}
@@ -185,7 +185,7 @@ h2{font-size:15px;font-weight:600;color:#d1d1d6}
 #mic{height:52px;width:52px;padding:0;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--up);color:var(--ink)}#mic.on{background:#ff453a;color:#fff;animation:mp 1.2s infinite}@keyframes mp{50%{opacity:.55}}#vq{width:100%;height:48px;margin-top:10px;border-radius:14px}
 </style>
 <style id="uber">
-:root{--bg:#000;--card:#141414;--up:#262626;--ink:#fff;--mut:#9b9b9b;--line:#232323;--grn:#06c167;--red:#e11900;--rnd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif}
+:root{--bg:#000;--card:#141414;--up:#262626;--ink:#fff;--mut:#9b9b9b;--line:#232323;--grn:#30d158;--red:#e11900;--rnd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif}
 html,body{background:#000!important}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
 body::before{content:none!important}
@@ -254,6 +254,11 @@ html .seg{grid-template-columns:repeat(4,1fr)!important}html .seg button{font-si
 [role=tabpanel]{will-change:auto}html #tabs button svg{transform-origin:50% 60%}
 @media (prefers-reduced-motion: reduce){.pin #pie,.pin #pl div{animation:none}}
 #hq{display:none!important}
+html .go,html #pay button,html #vgo,html .uq button,html .seg [aria-pressed=true],html #ld [aria-pressed=true],html #ld .ldp.on,html #chips [aria-pressed=true]{background:var(--grn)!important;color:#000!important}
+html #bar{stroke:var(--grn)!important}html .low #bar{stroke:var(--red)!important}
+html #nb-bar i,html #gt i,html .dw i,html .tl i{background:var(--grn)!important}
+html #rml input:checked,html #sv input:checked{border-color:var(--grn)!important;background-color:var(--grn)!important}
+html body #tabs button[aria-selected=true]{color:var(--grn)!important}
 #vbox:not([hidden]){display:flex;gap:8px;margin-top:10px}#vbox #vq{flex:1;min-width:0;margin-top:0}#vgo{flex:none;height:48px;padding:0 16px;border-radius:12px!important;background:#fff!important;color:#000!important;font-weight:600}
 #gl{margin-top:6px}#gl .g{padding:14px 0;border-top:1px solid #232323}#gl .g:first-child{border-top:0;padding-top:8px}
 #gl .gr{display:flex;justify-content:space-between;align-items:center;gap:12px}#gl .ga{font-size:22px;font-weight:700;letter-spacing:-.02em}
@@ -476,17 +481,17 @@ function graph(){
  if(!ready||$('v-graph').hidden)return;const o=G=data(),s=$('g'),w=s.clientWidth,h=250,{pts,ni}=o;if(!w)return;
  const l=46,rr=12,tp=16,b=h-26,t0=pts[0].t,t1=pts[pts.length-1].t,x=t=>l+(t1>t0?(t-t0)/(t1-t0):0)*(w-l-rr),y=v=>b-(v-o.min)/(o.max-o.min||1)*(b-tp);o.x=x;o.y=y;
  const step=[50,100,200,250,500,1000,2000,2500,5000,10000,20000,50000].find(k=>o.max/k<=4.5)||1e5,k=[];
- const df=sv('defs',{}),gr=sv('linearGradient',{id:'gf',x1:0,y1:0,x2:0,y2:1});gr.append(sv('stop',{'stop-color':'#ffffff','stop-opacity':.12}),sv('stop',{offset:1,'stop-color':'#ffffff','stop-opacity':0}));df.append(gr);k.push(df);
+ const df=sv('defs',{}),gr=sv('linearGradient',{id:'gf',x1:0,y1:0,x2:0,y2:1});gr.append(sv('stop',{'stop-color':'#30d158','stop-opacity':.22}),sv('stop',{offset:1,'stop-color':'#30d158','stop-opacity':0}));df.append(gr);k.push(df);
  for(let v=0;v<o.max;v+=step){k.push(sv('line',{x1:l,x2:w-rr,y1:y(v),y2:y(v),stroke:'#2c2c30'}));if(Math.abs(y(v)-y(o.line))>12||v===0||v===o.line)k.push(sv('text',{x:l-8,y:y(v)+4,'text-anchor':'end'},short(v)))}
  const path=a=>a.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(p.v).toFixed(1)).join(''),step2=a=>a.map((p,i)=>i?'H'+x(p.t).toFixed(1)+'V'+y(p.v).toFixed(1):'M'+x(p.t).toFixed(1)+' '+y(p.v).toFixed(1)).join(''),pf=o.pace?step2:path,real=pts.slice(0,ni+1),fut=pts.slice(ni);
  k.push(sv('path',{d:pf(pts)+'V'+y(Math.max(0,o.min))+'H'+x(t0)+'Z',fill:'url(#gf)'}));
  if(o.pace)k.push(sv('line',{x1:x(t0),y1:y(0),x2:x(t1),y2:y(o.line),stroke:'#77777e','stroke-width':2}));
  k.push(sv('line',{x1:l,x2:w-rr,y1:y(o.line),y2:y(o.line),stroke:'#ffffff','stroke-width':1.5,'stroke-dasharray':'2 5','stroke-linecap':'round'}),sv('text',{x:l+4,y:y(o.line)-7,class:'gl'},o.ll));
- const ln={fill:'none',stroke:'#ffffff','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'};
+ const ln={fill:'none',stroke:'#30d158','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'};
  if(fut.length>1)k.push(sv('path',{...ln,d:pf(fut),'stroke-dasharray':'1 8'}));if(real.length>1)k.push(sv('path',{...ln,d:pf(real)}));
- if(o.months){let last=-99;for(const p of pts)if(p.f&&x(p.t)-last>30){last=x(p.t);k.push(sv('circle',{cx:last,cy:y(p.v),r:3.5,fill:'#ffffff'}),sv('text',{x:Math.min(last,w-rr-4),y:h-6,'text-anchor':'middle'},at(p.p).toLocaleDateString('en-US',{month:'short'})))}}
+ if(o.months){let last=-99;for(const p of pts)if(p.f&&x(p.t)-last>30){last=x(p.t);k.push(sv('circle',{cx:last,cy:y(p.v),r:3.5,fill:'#30d158'}),sv('text',{x:Math.min(last,w-rr-4),y:h-6,'text-anchor':'middle'},at(p.p).toLocaleDateString('en-US',{month:'short'})))}}
  else k.push(sv('text',{x:l,y:h-6},nice(pts[0].k)),sv('text',{x:w-rr,y:h-6,'text-anchor':'end'},nice(pts[pts.length-1].k)));
- k.push(sv('line',{id:'gx',y1:tp,y2:b,stroke:'#fff','stroke-opacity':.35,'stroke-width':1.5}),sv('circle',{id:'go',r:8,fill:'#fff',stroke:'#000','stroke-width':3}));
+ k.push(sv('line',{id:'gx',y1:tp,y2:b,stroke:'#fff','stroke-opacity':.35,'stroke-width':1.5}),sv('circle',{id:'go',r:8,fill:'#30d158',stroke:'#000','stroke-width':3}));
  s.setAttribute('viewBox','0 0 '+w+' '+h);s.setAttribute('aria-valuemax',pts.length-1);s.replaceChildren(...k);$('gc').textContent=o.cap;
  $('c-bal').hidden=mode!=='worth';$('c-cat').hidden=mode!=='spend';point();cats()}
 function point(){const o=G;if(!o)return;const i=gi==null?o.ni:Math.min(gi,o.pts.length-1),p=o.pts[i],X=o.x(p.t);$('gx').setAttribute('x1',X);$('gx').setAttribute('x2',X);$('go').setAttribute('cx',X);$('go').setAttribute('cy',o.y(p.v));$('gd').textContent=p.l;$('gv').textContent=usd(Math.round(p.v));$('gs').textContent=p.s;$('gs').style.color=p.s.includes('over')?'var(--red)':'var(--grn)';$('g').setAttribute('aria-valuenow',i);$('g').setAttribute('aria-valuetext',p.l+' '+usd(Math.round(p.v)))}
