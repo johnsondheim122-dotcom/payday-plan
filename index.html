@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="24"><head><meta charset="utf-8">
+<html lang="en" data-v="25"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -76,6 +76,7 @@ input,select{background:var(--up);padding:0 14px;-webkit-appearance:none;appeara
 <div id="v-plan" role="tabpanel" aria-labelledby="t-plan" hidden><header><h1>Plan</h1></header>
 <style>#gt{height:12px;background:var(--up);border-radius:6px;margin:14px 0 12px;overflow:hidden}#gt i{display:block;height:100%;background:var(--grn);border-radius:6px;transition:width .6s}</style>
 <section class="card"><div class="row"><h2>Move out</h2><span class="mut">July or August</span></div><p style="margin-top:10px"><b class="num" id="gn" style="font-size:28px;letter-spacing:-.02em"></b> <span class="mut" id="gt2"></span></p><div id="gt"><i id="gb" style="width:0"></i></div><p id="gp" style="font-size:15px"></p><p class="mut">Wait for at least two checks from the new job.</p></section>
+<section class="card" id="goals"><div class="row"><h2>Goals</h2><span class="mut" id="gl-s"></span></div><div id="gl"></div></section>
 <section class="card" style="padding-bottom:10px"><div class="row"><h2>My numbers</h2><button id="open-plan" type="button">Edit</button></div><div id="pn" class="kv"></div></section>
 <style>.kv{margin-top:12px}.kv div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--line);font-size:16px}.kv span{color:var(--mut)}.kv b{font-weight:600}
 #sv{margin-top:8px}#sv label,#sv div{display:flex;align-items:center;gap:12px;min-height:64px;border-top:1px solid var(--line)}#sv :is(label,div):first-child{border:0}#sv span{flex:1}#sv b{font-weight:600;display:block}#sv em{font-style:normal;text-align:right}#sv small{display:block;color:var(--mut);font-size:14px}#sv input{width:28px;height:28px;min-height:28px;flex:none;padding:0;border-radius:50%;background:none;border:2px solid #6b6b72}#sv input:checked{border-color:var(--grn);background:var(--grn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/100%}#redo{width:100%;margin-top:12px}</style>
@@ -253,6 +254,12 @@ html .seg{grid-template-columns:repeat(4,1fr)!important}html .seg button{font-si
 [role=tabpanel]{will-change:auto}html #tabs button svg{transform-origin:50% 60%}
 @media (prefers-reduced-motion: reduce){.pin #pie,.pin #pl div{animation:none}}
 #hq{display:none!important}
+#gl{margin-top:6px}#gl .g{padding:14px 0;border-top:1px solid #232323}#gl .g:first-child{border-top:0;padding-top:8px}
+#gl .gr{display:flex;justify-content:space-between;align-items:center;gap:12px}#gl .ga{font-size:22px;font-weight:700;letter-spacing:-.02em}
+#gl .gd{text-align:right}#gl .gd b{display:block;font-size:15px;font-weight:600;color:#9b9b9b}#gl .gd small{display:block;font-size:13px;color:#7a7a7a;margin-top:2px}
+#gl .g.done .gd b{color:var(--grn)}#gl .g.nx .gd b{color:#fff}#gl .g.done .ga{color:#9b9b9b}
+#gl .gb{height:8px;border-radius:4px;background:#262626;margin-top:10px;overflow:hidden}#gl .gb i{display:block;height:100%;border-radius:4px;background:var(--grn);transition:width .8s cubic-bezier(.2,.9,.3,1)}
+#gl .g:not(.done):not(.nx) .gb i{background:#4a4a4a}
 #tabpill{position:absolute;left:0;top:0;width:58px;height:34px;border-radius:17px;background:#262626;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.28,1.5,.42,1),opacity .2s;will-change:transform}
 html #tabs button{position:relative;z-index:1}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#000;z-index:25;pointer-events:none}html.app body::before{height:max(env(safe-area-inset-top),50px)}
@@ -340,7 +347,7 @@ function draw(){
  $('redo').hidden=P.check!==c.cur;
  const l=$('log');l.replaceChildren(...[...L].sort((a,b)=>b.ts-a.ts).filter(x=>window.SQ?((x.what+' '+(x.note||'')+' '+x.amt.toFixed(2)+' '+nice(x.day)).toLowerCase().includes(window.SQ)):x.day>=c.cur).slice(0,(all||window.SQ)?60:5).map(x=>{const li=el('li'),b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Remove '+(x.what||'spending')+' '+usd(x.amt,2));b.onclick=()=>{drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)})};const sp=el('span','',x.what||'Spending');sp.append(el('small','',nice(day(new Date(x.ts)))+(x.note?' \u00b7 '+x.note:'')));li.dataset.e=(x.what||'S').trim().charAt(0).toUpperCase();li.onclick=ev=>{if(!ev.target.closest('.x'))openEdit(x)};li.dataset.id=x.id;li.append(sp,el('b','num',usd(x.amt,2)),b);return li}));
  {const td=day(),w0=Date.now()-6*864e5,nw=Date.now(),a=L.filter(x=>day(new Date(x.ts))===td&&x.ts<=nw).reduce((s,x)=>s+x.amt,0),b=L.filter(x=>x.ts>=w0&&x.ts<=nw).reduce((s,x)=>s+x.amt,0);$('tw').textContent='Today '+usd(a,a%1?2:0)+' \u00b7 Last 7 days '+usd(b,b%1?2:0)+' \u00b7 Tap one to edit'}const cnt=L.filter(x=>x.day>=c.cur).length;$('more').hidden=cnt<6;$('none').hidden=cnt>0;$('more').textContent=all?'Show fewer':'Show all '+cnt;
- const hit=c.rows.find(x=>x[1]>=P.goal);$('gn').textContent=usd(Math.round(Math.max(0,c.worth)));$('gt2').textContent='of '+usd(P.goal);$('gb').style.width=Math.min(100,Math.max(0,P.goal?c.worth/P.goal*100:0))+'%';$('gp').textContent=c.now>=P.goal?'You hit your goal.':hit?'On pace to pass it on '+nice(hit[0])+', on your current pay.':'Not on pace yet. Lower your limit or add income.';
+ const hit=c.rows.find(x=>x[1]>=P.goal);$('gn').textContent=usd(Math.round(Math.max(0,c.worth)));$('gt2').textContent='of '+usd(P.goal);$('gb').style.width=Math.min(100,Math.max(0,P.goal?c.worth/P.goal*100:0))+'%';goalsDraw(c);$('gp').textContent=c.now>=P.goal?'You hit your goal.':hit?'On pace to pass it on '+nice(hit[0])+', on your current pay.':'Not on pace yet. Lower your limit or add income.';
  countTo($('nww'),Math.round(c.worth));$('nwa').textContent=P.balAt?'From '+nice(day(new Date(P.balAt))):'None yet';
  const chk=c.gotAmt,since=Math.round((P.td+P.c1-P.cards+chk+c.adv-c.worth)*100)/100,kv=(id,a)=>$(id).replaceChildren(...a.map(([t,v])=>{const d=el('div');d.append(el('span','',t),el('b','num',v));return d}));
  kv('nwb',[['TD checking',usd(P.td,2)],['Capital One savings',usd(P.c1+c.adv,2)],['Credit cards',usd(-P.cards,2)],...(chk?[['Paycheck since then',usd(chk,2)]]:[]),...(since?[['Logged since then',usd(-since,2)]]:[]),['Net worth',usd(c.worth,2)]]);
@@ -647,8 +654,18 @@ function recLogged(r,d){const near=x=>Math.abs(x.amt-r.amt)<.01&&Math.abs(+at(x.
 function recUp(cur,n){const t=day(),f=t>cur?t:cur;let s=0;for(const r of P.rec||[])for(const d of recOcc(r,f>r.since?f:r.since,n))if(!recLogged(r,d))s+=r.amt;return s}
 const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
 let autoDone=false;function autoLog(){if(autoDone||!ready)return;autoDone=true;
- try{if(!localStorage.getItem('payday:seed-rec')&&!(P.rec||[]).length){localStorage.setItem('payday:seed-rec','1');change({...P,rec:[{id:'gym',name:'Gym',amt:52.99,d:2,cat:'Subscriptions',since:day()}]},'Added Gym as a monthly bill')}}catch(e){}
+ try{const R=[...(P.rec||[])],msg=[];
+  if(!localStorage.getItem('payday:seed-rec')&&!R.length){R.push({id:'gym',name:'Gym',amt:52.99,d:2,cat:'Subscriptions',since:day()});msg.push('Gym')}
+  if(!localStorage.getItem('payday:seed-rec2'))for(const[id,name,amt]of[['raya','Raya',24.99],['claude','Claude',20]])if(!R.some(r=>String(r.name).toLowerCase()===name.toLowerCase())){R.push({id,name,amt,d:15,cat:'Subscriptions',since:day()});msg.push(name)}
+  localStorage.setItem('payday:seed-rec','1');localStorage.setItem('payday:seed-rec2','1');
+  if(msg.length)change({...P,rec:R},'Added '+msg.join(', ')+' as monthly bill'+(msg.length>1?'s':''))}catch(e){}
  const nx=day(new Date(Date.now()+864e5));for(const r of P.rec||[])for(const d of recOcc(r,r.since,nx))if(!recLogged(r,d)){const sp={id:'r'+r.id+d.replace(/-/g,''),amt:r.amt,what:r.cat||'Subscriptions',note:r.name,ts:+at(d)+12*36e5,day:d,rid:r.id};add(sp);note('Logged bill: '+named(sp),{k:'add',x:sp})}}
+function goalsDraw(c){const G=P.goals||[3000,5000,8000,10000],w=Math.max(0,c.worth);let nxt=null;
+ $('gl').replaceChildren(...G.map((g,i)=>{const done=c.worth>=g,hit=c.rows.find(x=>x[1]>=g),prev=i?G[i-1]:0;if(!done&&!nxt)nxt={g,hit};
+  const d=el('div','g'+(done?' done':nxt&&nxt.g===g?' nx':'')),r=el('div','gr'),a=el('span','ga num',usd(g)),t=el('span','gd');
+  t.append(el('b','',done?'Done':hit?'Expected '+nice(hit[0]):'Not on pace yet'),el('small','',done?'':usd(Math.round(g-w))+' to go'));r.append(a,t);
+  const b=el('div','gb'),f=el('i');f.style.width=Math.min(100,Math.max(0,(w-prev)/(g-prev)*100))+'%';b.append(f);d.append(r,b);return d}));
+ $('gl-s').textContent=nxt?(nxt.hit?'Next: '+usd(nxt.g)+' by '+nice(nxt.hit[0]):'Next: '+usd(nxt.g)):'All done'}
 function billsDraw(){const R=P.rec||[],t=day();
  $('bl').replaceChildren(...(R.length?R.map(r=>{const d=el('div','bill'),s=el('span'),nx=recOcc(r,t>r.since?t:r.since,'9999-12-31')[0];s.append(el('b','',r.name),el('small','','Monthly on the '+ord(r.d)+(nx?' \u00b7 next '+nice(nx):'')));d.append(s,el('b','num',usd(r.amt,r.amt%1?2:0)));d.onclick=()=>openBill(r);return d}):[el('p','mut','No bills yet. Add Raya, Claude or anything that renews.')]));
  const lim=day(new Date(Date.now()+14*864e5)),up=[];for(const r of R)for(const d of recOcc(r,t>r.since?t:r.since,lim))if(!recLogged(r,d))up.push([d,r]);up.sort((a,b)=>a[0]<b[0]?-1:1);
