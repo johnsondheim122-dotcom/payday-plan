@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="20"><head><meta charset="utf-8">
+<html lang="en" data-v="22"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -240,8 +240,18 @@ dialog::backdrop{background:rgba(0,0,0,.7)!important;-webkit-backdrop-filter:non
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
 </style>
 <style id="max">
-main{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
-html.app main{padding-top:max(env(safe-area-inset-top),50px)}
+#c-pie #pw{grid-template-columns:1fr;justify-items:center;gap:14px;margin-top:10px}#c-pie #pie{width:210px;height:210px}#c-pie #pl{width:100%}#c-pie #pl div{border-top:1px solid #232323;min-height:44px}#c-pie #pl div:first-child{border-top:0}#pie .pt{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle;font-family:inherit}#pie .ps{fill:#9b9b9b;font-size:7.5px;text-anchor:middle;font-family:inherit}
+
+main{padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+html.app main{padding-top:calc(max(env(safe-area-inset-top),54px) + 18px)}
+#v-home header,#v-home header h1{overflow:visible!important}#v-home header h1{line-height:1.2!important;padding-top:2px}
+html .seg{grid-template-columns:repeat(4,1fr)!important}html .seg button{font-size:13px!important;padding:0 2px!important;min-height:40px;transition:background .25s,color .25s}
+#v-graph #c-pie #pie{width:240px;height:240px}
+.pin #pie{animation:pin .7s cubic-bezier(.2,.85,.25,1)}@keyframes pin{from{opacity:0;transform:rotate(-100deg) scale(.7)}}
+.pin #pl div{animation:fadeup .45s cubic-bezier(.2,.85,.25,1) backwards}.pin #pl div:nth-child(2){animation-delay:.04s}.pin #pl div:nth-child(3){animation-delay:.08s}.pin #pl div:nth-child(4){animation-delay:.12s}.pin #pl div:nth-child(5){animation-delay:.16s}.pin #pl div:nth-child(n+6){animation-delay:.2s}
+[role=tabpanel]{will-change:auto}html #tabs button svg{transform-origin:50% 60%}
+@media (prefers-reduced-motion: reduce){.pin #pie,.pin #pl div{animation:none}}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#000;z-index:25;pointer-events:none}html.app body::before{height:max(env(safe-area-inset-top),50px)}
 header{padding-top:14px!important}
 html #tabs,html.app #tabs{position:fixed!important;top:auto!important;bottom:0!important;left:0;right:0;z-index:30;padding:6px max(6px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;background:rgba(0,0,0,.94)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border-bottom:0!important;border-top:1px solid #1f1f1f!important;gap:0!important}
 html #tabs button{min-height:54px!important;font-size:10.5px!important;font-weight:600;gap:4px!important;box-shadow:none!important;transition:color .2s}
@@ -345,7 +355,7 @@ function pie(){const c=calc(),m={},o=new Map;for(const x of L)if(x.day>=c.cur&&x
  const left=Math.max(0,c.left);if(left>0)a.push({t:'Left',v:left,c:'#34343a',l:1});const tot=a.reduce((p,q)=>p+q.v,0);let g=-Math.PI/2;const s=$('pie'),R=64;
  s.setAttribute('aria-label','Pie chart. '+a.map(x=>x.t+' '+usd(x.v)).join(', '));
  s.replaceChildren(...(a.length===1?[sv('circle',{r:R,fill:a[0].c})]:a.map(x=>{const e=g+x.v/tot*2*Math.PI,d='M0 0L'+R*Math.cos(g)+' '+R*Math.sin(g)+'A'+R+' '+R+' 0 '+(e-g>Math.PI?1:0)+' 1 '+R*Math.cos(e)+' '+R*Math.sin(e)+'Z';g=e;return sv('path',{d,fill:x.c,stroke:'#161618','stroke-width':2,'stroke-linejoin':'round'})})));
- s.append(sv('circle',{r:44,fill:'#151517'}));$('pl').replaceChildren(...a.map(x=>{const d=el('div',x.l?'lf':''),i=el('i');i.style.background=x.c;d.append(i,el('span','',x.t),el('b','num',usd(Math.round(x.v))));return d}))}
+ s.append(sv('circle',{r:44,fill:'#141414'}));{const sp=a.filter(x=>!x.l).reduce((p,q)=>p+q.v,0),T=(c2,y,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class',c2);e.setAttribute('y',y);e.textContent=t;return e};s.append(T('pt',3,usd(Math.round(sp))),T('ps',15,'spent this check'))}$('pl').replaceChildren(...a.map(x=>{const d=el('div',x.l?'lf':''),i=el('i');i.style.background=x.c;d.append(i,el('span','',x.t),el('b','num',usd(Math.round(x.v))));return d}))}
 function stand(){const c=calc(),om=mode;mode='spend';const o=data();mode=om;const p=o.pts[o.ni],gap=p.pace-p.v,now=Date.now(),D=864e5,pay=nice(c.n),end=c.rows[0]?.[1]??c.now;
  const rate=c.days>=7?usd(Math.floor(c.left/c.days*7))+' a week':usd(Math.floor(c.left/c.days))+' a day';let h,x,k='';
  if(c.due){h="It's payday";k='mid';x='Start your new month at the top so these numbers are right.'}
@@ -492,7 +502,12 @@ function what(){
  $('wt').replaceChildren(...rows.map(x=>{const d=el('div','wr num');d.append(el('span','',nice(x[0])),el('b','',usd(Math.round(x[1]))),el('span','',dif(x[2])));return d}))}
 $('w-from').onchange=()=>{fresh=false;what()};$('wz').onclick=()=>{fresh=true;$('w-from').replaceChildren();what()};
 const V=['home','ins','graph','plan','ask'],pos={};let at0='home';
-const tab=i=>{pos[at0]=scrollY;if(i===at0)pos[i]=0;at0=i;for(const k of V){$('v-'+k).hidden=k!==i;$('t-'+k).setAttribute('aria-selected',k===i)}$('hc').hidden=i!=='plan';$('bk').hidden=i!=='plan';if(i==='graph'){gi=null;graph()}if(i==='ins')insDraw();what();scrollTo(0,pos[i]||0)};
+const RMO=matchMedia('(prefers-reduced-motion: reduce)');
+const tab=i=>{const dir=V.indexOf(i)-V.indexOf(at0),same=i===at0;pos[at0]=scrollY;if(same)pos[i]=0;at0=i;for(const k of V){$('v-'+k).hidden=k!==i;$('t-'+k).setAttribute('aria-selected',k===i)}$('hc').hidden=i!=='plan';$('bk').hidden=i!=='plan';if(i==='graph'){gi=null;graph()}if(i==='ins')insDraw();what();
+ if(same){scrollTo({top:0,behavior:RMO.matches?'auto':'smooth'});return}
+ scrollTo(0,pos[i]||0);
+ if(!RMO.matches&&document.body.animate){const pv=$('v-'+i);pv.getAnimations().forEach(a=>a.cancel());pv.animate([{opacity:0,transform:'translate3d('+(dir>0?22:-22)+'px,0,0)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.22,.9,.25,1)'});
+  $('t-'+i).querySelector('svg')?.animate([{transform:'scale(.8)'},{transform:'scale(1.08)',offset:.6},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})}};
 $('nwc').onclick=()=>{$('m-worth').click();tab('graph')};
 for(const k of V)$('t-'+k).onclick=()=>tab(k);
 let sw=null;
@@ -577,14 +592,22 @@ const vs=t=>{$('vs').hidden=!t;$('vs').textContent=t||''};
 const vlog=raw=>{const t=(raw||'').trim();if(!t||!ready)return false;const q=' '+t.toLowerCase().replace(/[?!]|[.,](?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ',a=money(q);if(!(a>0)){vs('Didn\'t catch an amount. Try something like "12 on gas".');return false}
  const cat=catOf(q),m=t.replace(/[.!?]+$/,'').match(/\b(?:on|for|at)\s+(?:the |my |some |a )?([a-z][\w '&/-]{1,40})$/i),what=cat?(cat[1].length>1?'Eating out':cat[1][0]):m?cap1(m[1].trim()):'Spending',ts=Date.now(),sp={id:'s'+ts+Math.random().toString(36).slice(2,6),amt:Math.round(a*100)/100,what,ts,day:eff()};
  add(sp);note('Added '+named(sp),{k:'add',x:sp});vs('Logged '+usd(sp.amt,2)+' for '+what+'. '+usd(Math.floor(calc().left))+' left. Wrong? Tap Undo at the bottom.');return true};
-const typeIt=()=>{$('vbox').hidden=false;$('vq').focus();vs('Tap the mic on your keyboard and say it, like "12 on gas", then tap done.')};
-$('mic').onclick=()=>{if(!ready)return;if(rec){rec.stop();return}if(!SR){typeIt();return}
+const typeIt=()=>{$('vbox').hidden=false;$('mic').classList.add('on');$('vq').focus();vs('Tap the mic on your keyboard and say it, like "12 on gas", then tap done. Tap the mic button again to close.')};
+let recT;const micOff=()=>{clearTimeout(recT);rec=null;$('mic').classList.remove('on');$('mic').setAttribute('aria-pressed','false')};
+const closeV=()=>{$('vbox').hidden=true;$('vq').value='';$('vq').blur();$('mic').classList.remove('on');vs('')};
+const finish=r=>{if(r.handled)return;r.handled=1;clearTimeout(r.fb);try{r.abort()}catch{}if(r.txt)vlog(r.txt);else if(!r.failed)vs('')};
+$('mic').addEventListener('pointerdown',e=>e.preventDefault());
+$('vq').addEventListener('blur',()=>setTimeout(()=>{if(!$('vbox').hidden&&!$('vq').value.trim()&&document.activeElement!==$('vq'))closeV()},250));
+$('mic').onclick=()=>{if(!ready)return;
+ if(rec){const r=rec;micOff();vs(r.txt?'Got it…':'');try{r.stop()}catch{}r.fb=setTimeout(()=>finish(r),1200);return}
+ if(!$('vbox').hidden){closeV();return}
+ if(!SR){typeIt();return}
  try{const r=new SR();rec=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=1;let fin='',heard='';
-  r.onresult=e=>{let s='';for(const x of e.results){s+=x[0].transcript;if(x.isFinal)fin=s}heard=s;vs('Heard: "'+s+'"')};
-  r.onerror=e=>{r.failed=1;if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))typeIt();else if(e.error==='no-speech')vs('Didn\'t hear anything. Tap the mic and try again.')};
-  r.onend=()=>{rec=null;$('mic').classList.remove('on');if(r.failed)return;const t=fin||heard;if(t)vlog(t);else vs('')};
-  r.start();$('mic').classList.add('on');vs('Listening… say something like "12 on gas"')}catch{rec=null;$('mic').classList.remove('on');typeIt()}};
-$('vq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(vlog($('vq').value)){$('vq').value='';$('vbox').hidden=true;$('vq').blur()}}});$('nb-on').onclick=()=>{$('m-nb').click();tab('graph')};
+  r.onresult=e=>{let s='';for(const x of e.results){s+=x[0].transcript;if(x.isFinal)fin=s}heard=s;r.txt=fin||heard;if(rec===r)vs('Heard: "'+s+'"  Tap the mic to finish.')};
+  r.onerror=e=>{r.failed=1;if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){if(rec===r)micOff();r.handled=1;typeIt()}else if(e.error==='no-speech')vs('Didn\'t hear anything. Tap the mic and try again.')};
+  r.onend=()=>{if(rec===r)micOff();finish(r)};
+  r.start();$('mic').classList.add('on');$('mic').setAttribute('aria-pressed','true');vs('Listening… say something like "12 on gas". Tap the mic again to stop.');recT=setTimeout(()=>{if(rec===r)$('mic').click()},15000)}catch{micOff();typeIt()}};
+$('vq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(vlog($('vq').value)){$('vq').value='';$('vbox').hidden=true;$('mic').classList.remove('on');$('vq').blur()}}});$('nb-on').onclick=()=>{$('m-nb').click();tab('graph')};
 /* pick up a new version when the app is reopened */
 const ver=document.documentElement.dataset.v;document.addEventListener('visibilitychange',async()=>{if(document.hidden||document.querySelector('dialog[open]')||$('amt').value)return;try{const t=await(await fetch('./?t='+Date.now(),{cache:'no-store'})).text(),m=t.match(/data-v="([^"]+)"/);if(m&&m[1]!==ver)location.reload()}catch{}});document.body.classList.toggle('empty',!store.has());
 const CATL=['Eating out','Gas','Groceries','Dates','Going out','Nic/weed','Parking / Metro','Subscriptions','Zelle','Other'];
@@ -649,8 +672,13 @@ $('sq').addEventListener('input',()=>{window.SQ=$('sq').value.trim().toLowerCase
  lg.addEventListener('touchmove',e=>{if(!s)return;const dx=e.touches[0].clientX-s.x,dy=e.touches[0].clientY-s.y;if(s.h==null&&(Math.abs(dx)>8||Math.abs(dy)>8))s.h=Math.abs(dx)>Math.abs(dy);if(!s.h)return;s.dx=Math.min(0,dx);s.li.style.transition='none';s.li.style.transform='translateX('+s.dx+'px)';s.li.classList.toggle('del',s.dx<-90)},{passive:true});
  lg.addEventListener('touchend',()=>{if(!s)return;const li=s.li,dx=s.dx;s=null;li.style.transition='';if(dx<-90){li.dataset.sw='1';li.style.transform='translateX(-110%)';const x=L.find(y=>y.id===li.dataset.id);setTimeout(()=>{if(x){drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)});toast('Removed '+named(x),true);navigator.vibrate?.(15)}},180)}else{li.style.transform='';li.classList.remove('del');if(dx<-8)li.dataset.sw='1'}},{passive:true});
  lg.addEventListener('click',e=>{const li=e.target.closest('li');if(li&&li.dataset.sw){delete li.dataset.sw;e.stopPropagation();e.preventDefault()}},true)}
-{$('v-ins').append($('pw').closest('section'),$('st'));const vp=$('v-plan'),wi=$('v-if'),hh=el('div','row');hh.style.cssText='margin:30px 4px 0';hh.append(el('h2','','What if'),$('wz'));vp.append(hh,...wi.querySelectorAll(':scope > section'));const tl=el('div','hometiles');$('nwc').before(tl);tl.append($('nwc'),$('nb'));$('hc').hidden=true}
-draw();start();document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+{$('v-ins').append($('st'));const pc=$('pw').closest('section');pc.id='c-pie';pc.querySelector('h2').textContent='Spending by category';$('g').closest('section').after(pc);$('v-home').append($('rm-mini'));const vp=$('v-plan'),wi=$('v-if'),hh=el('div','row');hh.style.cssText='margin:30px 4px 0';hh.append(el('h2','','What if'),$('wz'));vp.append(hh,...wi.querySelectorAll(':scope > section'));const tl=el('div','hometiles');$('nwc').before(tl);tl.append($('nwc'),$('nb'));$('hc').hidden=true}
+{const pb=el('button','','Categories');pb.id='m-pie';pb.type='button';pb.setAttribute('aria-pressed','false');$('m-spend').after(pb);
+ const gc=$('g').closest('section'),pc=$('c-pie');pc.hidden=true;pc.querySelector('h2').textContent='Spending this check';
+ const setPie=on=>{gc.hidden=on;pc.hidden=!on;pb.setAttribute('aria-pressed',on);if(on){for(const k of['worth','spend','nb'])$('m-'+k).setAttribute('aria-pressed','false');pie();pc.classList.remove('pin');void pc.offsetWidth;pc.classList.add('pin')}};
+ pb.onclick=()=>setPie(true);
+ for(const k of['worth','spend','nb']){const b=$('m-'+k),f=b.onclick;b.onclick=()=>{setPie(false);f()}}}
+draw();$('v-home').append($('rm-mini'));start();document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 }</script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
 </body></html>
