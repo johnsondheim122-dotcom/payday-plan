@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="29"><head><meta charset="utf-8">
+<html lang="en" data-v="30"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -620,7 +620,7 @@ function readN(W,i){let tot=0,cur=null,last='',big=false,s=i;const mul=w=>/^(hun
   if(cur==null)cur=n;else if(last==='mul'&&n<100)cur+=n;else if(last==='tens'&&n>0&&n<10&&!isD(w))cur+=n;else break;
   last=!isD(w)&&n>=20?'tens':'num'}
  return cur==null?null:{v:tot+cur,i,dig:i-s===1&&isD(W[s]),big}}
-function readAmt(raw){const W=raw.toLowerCase().replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[-–—$,!?"]/g,' ').replace(/(\d)k\b/g,'$1 k').replace(/\.(?!\d)|(^|[^\d])\./g,'$1 ').split(/\s+/).filter(Boolean);
+function readAmt(raw){const W=raw.toLowerCase().replace(/(\d):(\d\d)\b/g,'$1.$2').replace(/\b(flat|even|exactly|total)\b/g,' ').replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[-–—$,!?"]/g,' ').replace(/(\d)k\b/g,'$1 k').replace(/\.(?!\d)|(^|[^\d])\./g,'$1 ').split(/\s+/).filter(Boolean);
  for(let s=0;s<W.length;s++){const a=readN(W,s);if(!a)continue;let v=a.v,i=a.i,usdW=false;
   if(/^cents?$/.test(W[i]||'')){v/=100;i++}
   else{if(/^(dollars?|bucks?)$/.test(W[i]||'')){usdW=true;i++}
@@ -633,28 +633,32 @@ function readAmt(raw){const W=raw.toLowerCase().replace(/(\d),(?=\d{3}\b)/g,'$1'
  return null}
 const FILL=/^(i|i've|just|spent|spend|paid|pay|log|logged|add|put|bought|got|dropped|on|for|at|to|the|my|some|a|an|of|and|was|it|dollars?|bucks?|today|please|um|uh)$/;
 const vread=raw=>{const t=(raw||'').trim(),n=t&&readAmt(t);if(!n||!(n.amt>0))return null;const q=' '+n.rest.join(' ')+' ',cat=/\b(dates?|date night)\b/.test(q)?[0,['Dates']]:/\b(subscriptions?)\b/.test(q)?[0,['Subscriptions']]:catOf(q),lab=n.rest.filter(w=>!FILL.test(w)).join(' ').slice(0,40);
+ if(cat&&n.amt>=1000&&n.amt<=9999&&/(^|[^\d,.])\d{4}(?![\d.,]*\d)/.test(t)&&!/thousand|grand|hundred|\dk\b/i.test(t))n.amt=n.amt/100;
  return{amt:n.amt,cat:!!cat,what:cat?(cat[1].length>1?'Eating out':cat[1][0]):lab?cap1(lab):'Spending'}};
 const vlog=raw=>{if(!(raw||'').trim()||!ready)return false;const x=vread(raw);if(!x){vs('Didn\'t catch an amount. Try something like "12 on gas".');return false}
  const ts=Date.now(),sp={id:'s'+ts+Math.random().toString(36).slice(2,6),amt:x.amt,what:x.what,ts,day:eff()};
  add(sp);note('Added '+named(sp),{k:'add',x:sp});vs('Logged '+usd(sp.amt,2)+' for '+x.what+'. '+usd(Math.floor(calc().left))+' left.');toast('Logged '+named(sp),true);navigator.vibrate?.(12);return true};
-let vT;const vsub=()=>{clearTimeout(vT);if(!$('vq').value.trim())return false;if(!vlog($('vq').value))return false;$('vq').value='';$('vbox').hidden=true;$('mic').classList.remove('on');$('vq').blur();return true};
-const typeIt=()=>{$('vbox').hidden=false;$('mic').classList.add('on');$('vq').focus();vs('Tap the mic on your keyboard and say it, like "one hundred five dot forty-two on gas". It logs by itself when you stop.')};
+let vT;const vsub=()=>{clearTimeout(vT);if(!$('vq').value.trim())return false;if(!vlog($('vq').value))return false;$('vq').blur();$('vq').value='';$('vbox').hidden=true;$('mic').classList.remove('on');setTimeout(()=>{if($('vbox').hidden)$('vq').value=''},400);return true};
+const typeIt=()=>{clearTimeout(vT);$('vq').value='';$('vbox').hidden=false;$('mic').classList.add('on');$('vq').focus();vs('Tap the mic on your keyboard and say it, like "one hundred five dot forty-two on gas". It logs by itself when you stop.')};
 let recT;const micOff=()=>{clearTimeout(recT);rec=null;$('mic').classList.remove('on');$('mic').setAttribute('aria-pressed','false')};
 const closeV=()=>{$('vbox').hidden=true;$('vq').value='';$('vq').blur();$('mic').classList.remove('on');vs('')};
-const finish=r=>{if(r.handled)return;r.handled=1;clearTimeout(r.fb);try{r.abort()}catch{}if(r.txt)vlog(r.txt);else if(!r.failed)vs('')};
+let live=null,srBad=0;
+const finish=r=>{if(r.handled)return;r.handled=1;clearTimeout(r.fb);clearTimeout(r.sil);if(rec===r)micOff();if(r.txt){srBad=0;if(!vlog(r.txt)){$('vbox').hidden=false;$('vq').value=r.txt;$('mic').classList.add('on')}}else if(!r.cancel){srBad=1;$('vbox').hidden=false;$('mic').classList.add('on');vs('Didn\'t hear anything. Tap the box and use the mic on your keyboard, or tap the mic button twice to try again.')}else vs('')};
+const halt=r=>{if(rec===r)micOff();clearTimeout(r.sil);vs(r.txt?'Got it…':'');try{r.stop()}catch{}clearTimeout(r.fb);r.fb=setTimeout(()=>{finish(r);if(!r.ended)try{r.abort()}catch{}},900)};
 $('mic').addEventListener('pointerdown',e=>e.preventDefault());
 $('vq').addEventListener('blur',()=>setTimeout(()=>{if($('vbox').hidden||document.activeElement===$('vq'))return;if($('vq').value.trim())vsub();else closeV()},250));
-$('vq').addEventListener('input',()=>{clearTimeout(vT);const x=vread($('vq').value);if(!x)return;vs(usd(x.amt,2)+' for '+x.what);if(x.cat)vT=setTimeout(()=>{if(!$('vbox').hidden)vsub()},2200)});
+$('vq').addEventListener('input',()=>{clearTimeout(vT);const x=vread($('vq').value);if(!x)return;vs(usd(x.amt,2)+' for '+x.what);if(x.cat&&x.amt<300)vT=setTimeout(()=>{if(!$('vbox').hidden)vsub()},2200)});
 $('vgo').addEventListener('pointerdown',e=>e.preventDefault());$('vgo').onclick=()=>{if(!$('vq').value.trim()){$('vq').focus();return}vsub()};
 $('mic').onclick=()=>{if(!ready)return;
- if(rec){const r=rec;micOff();vs(r.txt?'Got it…':'');try{r.stop()}catch{}r.fb=setTimeout(()=>finish(r),1200);return}
+ if(rec){rec.cancel=1;halt(rec);return}
  if(!$('vbox').hidden){if($('vq').value.trim())vsub();else closeV();return}
- if(!SR){typeIt();return}
- try{const r=new SR();rec=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=1;let fin='',heard='';
-  r.onresult=e=>{let s='';for(const x of e.results){s+=x[0].transcript;if(x.isFinal)fin=s}heard=s;r.txt=fin||heard;if(rec===r)vs('Heard: "'+s+'"  Tap the mic to finish.')};
-  r.onerror=e=>{r.failed=1;if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){if(rec===r)micOff();r.handled=1;typeIt()}else if(e.error==='no-speech')vs('Didn\'t hear anything. Tap the mic and try again.')};
-  r.onend=()=>{if(rec===r)micOff();finish(r)};
-  r.start();$('mic').classList.add('on');$('mic').setAttribute('aria-pressed','true');vs('Listening… say something like "12 on gas". Tap the mic again to stop.');recT=setTimeout(()=>{if(rec===r)$('mic').click()},15000)}catch{micOff();typeIt()}};
+ if(!SR||srBad){srBad=0;typeIt();return}
+ const go=()=>{try{const r=new SR();rec=live=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;r.txt=s;if(rec!==r)return;const x=vread(s);vs(x?usd(x.amt,2)+' for '+x.what:'Heard: "'+s+'"');clearTimeout(r.sil);r.sil=setTimeout(()=>halt(r),x&&x.cat?1500:2600)};
+  r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){if(rec===r)micOff();r.handled=1;clearTimeout(r.fb);clearTimeout(r.sil);srBad=1;typeIt()}};
+  r.onend=()=>{r.ended=1;if(live===r)live=null;finish(r)};
+  r.start();$('mic').classList.add('on');$('mic').setAttribute('aria-pressed','true');vs('Listening… say something like "12 on gas". It logs by itself when you stop.');recT=setTimeout(()=>{if(rec===r)halt(r)},12000)}catch{live=null;micOff();typeIt()}};
+ if(live&&!live.ended){const o=live;let d=0;const nx=()=>{if(d)return;d=1;go()};$('mic').classList.add('on');const f=o.onend;o.onend=()=>{f();nx()};try{o.abort()}catch{}setTimeout(nx,500)}else go()};
 $('vq').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();vsub()}});$('vq').form?.addEventListener('submit',e=>{if(!$('vbox').hidden&&$('vq').value.trim()){e.preventDefault();e.stopImmediatePropagation();vsub()}},true);$('nb-on').onclick=()=>{$('m-nb').click();tab('graph')};
 /* pick up a new version when the app is reopened */
 const ver=document.documentElement.dataset.v;document.addEventListener('visibilitychange',async()=>{if(document.hidden||document.querySelector('dialog[open]')||$('amt').value)return;try{const t=await(await fetch('./?t='+Date.now(),{cache:'no-store'})).text(),m=t.match(/data-v="([^"]+)"/);if(m&&m[1]!==ver)location.reload()}catch{}});document.body.classList.toggle('empty',!store.has());
