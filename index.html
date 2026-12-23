@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="36"><head><meta charset="utf-8">
+<html lang="en" data-v="37"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -345,12 +345,11 @@ html body #vbox,html body #vs{order:1}
 html body #chips{order:2;margin:14px -18px 0!important;padding:0 18px!important;gap:6px;scroll-padding:18px}
 html body #chips button{min-height:34px;padding:0 13px;font-size:14px;font-weight:500;background:none!important;border:1px solid rgba(255,255,255,.12)!important;color:#d6d6da!important;transition:background .18s,color .18s,border-color .18s}
 html body #chips [aria-pressed=true]{background:var(--tint)!important;border-color:transparent!important;color:var(--grn)!important;font-weight:600}
-html body #acc{order:3;gap:2px;margin-top:12px;padding:3px;border-radius:13px;background:rgba(255,255,255,.06)}
+html body #acc{order:3;gap:6px;margin-top:12px}
 html body #acc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-html body #acc button{min-height:34px;border-radius:10px;background:none;color:#a5a5ab;font-weight:500;transition:background .18s,color .18s}
-html body #acc button::before{width:7px;height:7px}
-html body #acc [aria-pressed=true]{background:rgba(255,255,255,.1)!important;background:color-mix(in srgb,var(--ac) 20%,transparent)!important;color:var(--ac)!important;font-weight:600}
-html body #acc [aria-pressed=true]::before{background:var(--ac)}
+html body #acc button{min-height:38px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.08);background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)!important;font-weight:600;transition:background .18s,color .18s}
+html body #acc button::before{display:none}
+html body #acc [aria-pressed=true]{background:var(--ac)!important;color:#000!important}
 html body #ld{order:4}html body #wbox{order:5}
 html body #fav{order:6;margin:14px -18px 0;padding:12px 18px 0;gap:16px;border-top:1px solid var(--line)}
 html body #fav::before{content:"Again";text-transform:none;letter-spacing:0;font-size:14px;font-weight:400;color:var(--mut)}
