@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="35"><head><meta charset="utf-8">
+<html lang="en" data-v="36"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -42,7 +42,7 @@ input,select{background:var(--up);padding:0 14px;-webkit-appearance:none;appeara
 <style>#spend .a{display:flex;gap:10px;align-items:center;margin-top:12px}#spend .a label{flex:1;display:flex;align-items:center;background:var(--up);border-radius:18px;padding-left:18px;font-size:30px;font-weight:600}#spend .a label:focus-within{outline:2px solid var(--grn)}#amt{width:100%;height:62px;padding:0 12px 0 4px;background:none;font-size:30px;font-weight:600;outline:0}#spend .go{height:62px;padding:0 24px;border-radius:18px;font-size:18px}
 #chips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:2px 20px;scrollbar-width:none;scroll-padding:20px}#chips::-webkit-scrollbar{display:none}#chips button{flex:none;border-radius:22px;font-weight:500;font-size:16px}#chips [aria-pressed=true]{background:var(--grn);color:#000;font-weight:600}#wbox{display:block;margin-top:12px}#what{width:100%;height:50px}.err{color:var(--red);font-size:15px}.err:not(:empty){margin-top:10px}
 #log{list-style:none;margin:8px 0 0;padding:0}#log li{display:flex;align-items:center;gap:10px;min-height:62px;border-top:1px solid var(--line)}#log li:first-child{border:0}#log span{flex:1;overflow-wrap:anywhere}#log small{display:block;color:var(--mut);font-size:14px}#log b{font-weight:600}#log .x{background:none;color:var(--mut);width:44px;padding:0;margin-right:-12px;font-size:24px;font-weight:400}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
-<section class="card"><h2>Log spending</h2><form id="spend"><div class="a"><label for="amt"><span aria-hidden="true">$</span><span class="vh">Amount</span><input id="amt" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0"></label><button class="go">Add</button><button type="button" id="mic" aria-label="Say what you spent"><svg class="ln" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div id="fav" role="group" aria-label="Log again" hidden></div><div id="qa" role="group" aria-label="Quick add"><button type="button" data-v="5">+$5</button><button type="button" data-v="10">+$10</button><button type="button" data-v="20">+$20</button><button type="button" data-v="50">+$50</button></div><div id="vbox" hidden><label for="vq" class="vh">Say or type what you spent</label><input id="vq" autocomplete="off" enterkeyhint="done" placeholder="105.42 on gas"><button type="button" id="vgo">Log it</button></div><p id="vs" class="mut" role="status" style="margin-top:8px;font-size:14px" hidden></p><div id="chips" role="group" aria-label="What for"></div><div id="acc" role="group" aria-label="Paid with"><span>Paid with</span><button type="button" class="ac-td" data-a="" aria-pressed="true">TD</button><button type="button" class="ac-savor" data-a="savor" aria-pressed="false">Savor</button><button type="button" class="ac-qs" data-a="qs" aria-pressed="false">Quicksilver</button><button type="button" class="ac-c1" data-a="c1" aria-pressed="false">Savings</button></div><button type="button" id="lmore" class="lmore">Add a date or note</button><div id="ld" role="group" aria-label="When"><button type="button" data-d="0" aria-pressed="true">Today</button><button type="button" data-d="1" aria-pressed="false">Yesterday</button><label class="ldp"><span id="ldl">Pick a day</span><input type="date" id="ldp" aria-label="Pick a day"></label></div><label for="what" id="wbox" hidden><span class="vh">What for</span><input id="what" maxlength="60" enterkeyhint="done" autocomplete="off" placeholder="Note (optional), like Chipotle"></label></form><p id="err" class="err" role="alert"></p></section>
+<section class="card lgc"><h2>Log spending</h2><form id="spend"><div class="a"><label for="amt"><span aria-hidden="true">$</span><span class="vh">Amount</span><input id="amt" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0"></label><button class="go">Add</button><button type="button" id="mic" aria-label="Say what you spent"><svg class="ln" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div id="fav" role="group" aria-label="Log again" hidden></div><div id="qa" role="group" aria-label="Quick add"><button type="button" data-v="5">+$5</button><button type="button" data-v="10">+$10</button><button type="button" data-v="20">+$20</button><button type="button" data-v="50">+$50</button></div><div id="vbox" hidden><label for="vq" class="vh">Say or type what you spent</label><input id="vq" autocomplete="off" enterkeyhint="done" placeholder="105.42 on gas"><button type="button" id="vgo">Log it</button></div><p id="vs" class="mut" role="status" style="margin-top:8px;font-size:14px" hidden></p><div id="chips" role="group" aria-label="What for"></div><div id="acc" role="group" aria-label="Paid with"><span>Paid with</span><button type="button" class="ac-td" data-a="" aria-pressed="true">TD</button><button type="button" class="ac-savor" data-a="savor" aria-pressed="false">Savor</button><button type="button" class="ac-qs" data-a="qs" aria-pressed="false">Quicksilver</button><button type="button" class="ac-c1" data-a="c1" aria-pressed="false">Savings</button></div><button type="button" id="lmore" class="lmore">Add a date or note</button><div id="ld" role="group" aria-label="When"><button type="button" data-d="0" aria-pressed="true">Today</button><button type="button" data-d="1" aria-pressed="false">Yesterday</button><label class="ldp"><span id="ldl">Pick a day</span><input type="date" id="ldp" aria-label="Pick a day"></label></div><label for="what" id="wbox" hidden><span class="vh">What for</span><input id="what" maxlength="60" enterkeyhint="done" autocomplete="off" placeholder="Note (optional), like Chipotle"></label></form><p id="err" class="err" role="alert"></p></section>
 <section class="card" id="srt" hidden><h2>Tap one to sort these</h2><p class="mut" style="margin-top:4px;font-size:14px">I can't tell what these were. Tap Nicotine, Weed or Both and it moves over.</p><div id="srtl"></div></section>
 <section class="card" id="stka" hidden><p id="stkq"></p><div class="row" style="margin-top:12px"><button type="button" id="stky" class="go" style="flex:1">Set how long</button><button type="button" id="stkn" style="flex:1">No</button></div></section>
 <section class="card" id="stk" hidden><h2>Stocked up</h2><div id="stkl"></div></section>
@@ -53,7 +53,7 @@ input,select{background:var(--up);padding:0 14px;-webkit-appearance:none;appeara
 <section class="card"><h2>Where it's going</h2><div id="pw"><svg id="pie" viewBox="-66 -66 132 132" role="img"></svg><div id="pl"></div></div></section>
 <section class="card" id="st"><h2>Where you stand</h2><p id="sh" role="status"></p><p id="sx" style="margin-top:4px"></p><ul id="sl"></ul><p class="mut" style="font-size:13px;margin-top:4px">Based on what you've logged. Not professional financial advice.</p></section>
 <button id="nwc" type="button" class="card row" style="width:100%;text-align:left;border-radius:24px;min-height:68px;padding-block:12px"><span>Net worth now</span><span class="row" style="gap:8px"><b class="num" id="nww" style="font-size:26px;letter-spacing:-.02em">–</b><svg class="ln" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--mut);flex:none"><path d="M9 5l7 7-7 7"/></svg></span></button>
-<section class="card" id="nb"><div class="row"><h2>Not betting</h2><button id="nb-b" type="button" class="pill">Set up</button></div><p class="mut" id="nb-off" style="margin-top:6px">Track the money you keep every week you don't bet.</p><div id="nb-on" hidden><div class="row" style="align-items:flex-end;margin-top:8px"><div><div id="nb-k" class="nbk num">$0</div><p class="mut" id="nb-s">kept so far</p></div><div style="text-align:right"><div id="nb-d" class="nbd num">0</div><p class="mut">days</p></div></div><div id="nb-bar"><i id="nb-f"></i></div><p class="mut" id="nb-n" style="margin-top:8px"></p></div></section>
+<section class="card" id="nb"><div class="row"><h2>Not betting</h2><button id="nb-b" type="button" class="pill">Set up</button></div><p class="mut" id="nb-off" style="margin-top:6px">Track the money you keep every week you don't bet.</p><div id="nb-on" hidden><div class="row" style="align-items:flex-end;margin-top:8px"><div><div id="nb-k" class="nbk num">$0</div><p class="mut" id="nb-s">kept so far</p></div><div style="text-align:right"><div id="nb-d" class="nbd num">0</div><p class="mut" id="nb-dl">days</p></div></div><div id="nb-bar"><i id="nb-f"></i></div><p class="mut" id="nb-n" style="margin-top:8px"></p></div></section>
 <section class="card" id="logc" style="padding-block:8px"><h2 style="padding-top:12px">Spending</h2><p class="mut" id="tw" style="margin-top:2px"></p><label class="srch" for="sq"><svg class="ln" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="vh">Search spending</span><input id="sq" type="search" placeholder="Search all spending" autocomplete="off" enterkeyhint="search"></label><ul id="log"></ul><p class="mut" id="none" style="padding:14px 0" hidden>Nothing logged yet this month.</p><div class="row" style="padding:0 0 4px"><button id="more" type="button" hidden>Show all</button></div></section>
 </div>
 
@@ -308,6 +308,114 @@ html #tabs button[aria-selected=true] svg{stroke-width:2.5}
 #i-rf{transition:stroke-dasharray .8s cubic-bezier(.2,.9,.3,1)}
 button:active{transform:scale(.97)}
 </style>
+<style id="sleek">
+html body{--card:#0f0f10;--line:rgba(255,255,255,.07);--mut:#8e8e93;--tint:rgba(48,209,88,.15)}
+html body header{padding-top:12px!important}
+html body h1,html body #v-home h1{font-size:28px!important;font-weight:600!important;letter-spacing:-.022em!important}
+html body h2{font-size:16px!important;font-weight:600!important;letter-spacing:-.012em!important}
+html body .card{background:var(--card)!important;border-radius:20px!important;padding:18px!important;margin-top:10px!important}
+html body .big,html body #gn,html body .nbk{font-weight:600!important;letter-spacing:-.035em!important}
+html body .big{font-size:40px!important}
+html body .num,html body b{font-variant-numeric:tabular-nums}
+html body .pill,html body #open-bal,html body #open-plan,html body #wz,html body #more,html body #redo,html body #bk-c,html body #bk-r{flex:none;background:rgba(255,255,255,.08)!important;min-height:32px!important;padding:0 13px!important;font-size:13px!important;font-weight:500!important}
+/* hero */
+html body #gauge{max-width:284px;margin-top:6px}
+html body #gauge path{stroke-width:7}
+html body #gauge path:not(#bar){stroke:rgba(255,255,255,.09)!important}
+html body #gin p{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:400!important;color:var(--mut)!important}
+html body #left{font-size:66px!important;font-weight:600!important;letter-spacing:-.05em!important}
+html body #hero .row{flex-direction:column-reverse;gap:2px;padding-top:14px}
+html body #hero .row span{background:none!important;padding:0!important}
+html body #hero #perday{font-size:16px!important;font-weight:500;color:#fff!important}
+html body #hero #spent{font-size:14px!important;color:var(--mut)!important}
+html body #advn{display:none!important}
+/* logger */
+html body .lgc>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body #spend{display:flex;flex-direction:column}
+html body #spend .a{margin-top:0;gap:8px}
+html body #spend .a label{background:none!important;padding-left:2px;font-size:44px;font-weight:600;letter-spacing:-.04em;border-radius:10px;color:#fff}
+html body #spend .a label:focus-within{outline:none}
+html body #spend .a label>span:first-child{color:#5b5b60;margin-right:2px}
+html body #amt{height:56px;font-size:44px!important;font-weight:600;letter-spacing:-.04em;padding:0!important;caret-color:var(--grn)}
+html body #amt::placeholder{color:#3d3d41}
+html body #mic{order:1;width:48px;height:48px;border-radius:50%!important;background:rgba(255,255,255,.08)!important}
+html body #mic.on{background:var(--red)!important}
+html body #spend .a .go{order:2;height:48px;min-height:48px;padding:0 22px;border-radius:24px!important;font-size:16px;font-weight:600}
+html body #vbox,html body #vs{order:1}
+html body #chips{order:2;margin:14px -18px 0!important;padding:0 18px!important;gap:6px;scroll-padding:18px}
+html body #chips button{min-height:34px;padding:0 13px;font-size:14px;font-weight:500;background:none!important;border:1px solid rgba(255,255,255,.12)!important;color:#d6d6da!important;transition:background .18s,color .18s,border-color .18s}
+html body #chips [aria-pressed=true]{background:var(--tint)!important;border-color:transparent!important;color:var(--grn)!important;font-weight:600}
+html body #acc{order:3;gap:2px;margin-top:12px;padding:3px;border-radius:13px;background:rgba(255,255,255,.06)}
+html body #acc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body #acc button{min-height:34px;border-radius:10px;background:none;color:#a5a5ab;font-weight:500;transition:background .18s,color .18s}
+html body #acc button::before{width:7px;height:7px}
+html body #acc [aria-pressed=true]{background:rgba(255,255,255,.1)!important;background:color-mix(in srgb,var(--ac) 20%,transparent)!important;color:var(--ac)!important;font-weight:600}
+html body #acc [aria-pressed=true]::before{background:var(--ac)}
+html body #ld{order:4}html body #wbox{order:5}
+html body #fav{order:6;margin:14px -18px 0;padding:12px 18px 0;gap:16px;border-top:1px solid var(--line)}
+html body #fav::before{content:"Again";text-transform:none;letter-spacing:0;font-size:14px;font-weight:400;color:var(--mut)}
+html body #fav button{min-height:32px;padding:0;gap:6px;background:none!important;border-radius:0!important;font-size:14px;font-weight:400;color:#d6d6da}
+html body #fav b{font-weight:600;color:#fff}
+html body .lmore{order:7;align-self:flex-start;text-decoration:none!important;margin-top:4px;min-height:32px;font-size:14px;font-weight:400;color:var(--mut)!important}
+html body #ld button,html body #ld .ldp{background:rgba(255,255,255,.07)!important}
+html body #ld [aria-pressed=true],html body #ld .ldp.on{background:var(--tint)!important;color:var(--grn)!important}
+/* thin bars everywhere */
+html body #gt,html body #gl .gb,html body .stk .gb,html body #nb-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.09)}
+html body #gt i,html body #gl .gb i,html body .stk .gb i,html body .tl i,html body #nb-bar i{height:4px;border-radius:2px}
+html body #gl .ga{font-size:19px;font-weight:600}html body #gl .g,html body .bill,html body .srow{border-color:var(--line)}
+html body #gl .gd b{font-weight:500}
+html body .dw{height:124px}html body .dw span,html body .dw i{border-radius:6px}html body .dw span{background:rgba(255,255,255,.05)}
+/* two tiles */
+html body .hometiles{gap:10px;margin-top:10px}html body .hometiles>.card{margin:0!important;min-height:104px!important;padding:16px 18px!important}
+html body .hometiles #nwc>span:first-child,html body .hometiles #nb h2{font-size:14px!important;font-weight:400!important;color:var(--mut);letter-spacing:0!important}
+html body #nwc #nww,html body .hometiles #nb .nbk{font-size:26px!important;font-weight:600!important;letter-spacing:-.03em!important;line-height:1.1}
+html body .hometiles #nb{display:flex;flex-direction:column;justify-content:space-between}
+html body .hometiles #nb .pill{background:none!important;padding:0!important;min-height:20px!important;color:var(--mut)!important;font-weight:400!important}
+html body .hometiles #nb-on .row{margin-top:0!important;align-items:baseline!important}html body .hometiles #nb-on .row>div:last-child{display:flex;gap:4px;align-items:baseline}
+html body .hometiles #nb .nbd{font-size:15px!important;font-weight:500}html body .hometiles #nb-on .mut{font-size:14px}html body .hometiles #nb-bar{display:none}
+/* spending list: the bar is the account's color */
+html body #logc{padding-block:18px 10px!important}html body #logc h2{padding-top:0!important}
+html body .srch{height:40px;background:rgba(255,255,255,.06);border-radius:11px}html body .srch input{height:40px;min-height:40px}
+html body #log li{min-height:56px;gap:12px!important;background:var(--card);border-color:var(--line)!important}
+html body #log li::before{content:"";width:3px;height:30px;border-radius:2px;background:var(--ac)}
+html body #log li>span{font-weight:500;min-width:0}
+html body #log small{font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+html body #log .at{font-weight:500}html body #log b{font-weight:600}html body #log .x{display:none}
+html body #log li.del{background:#2a1210}
+/* graph, sliders, tables */
+html body .seg{padding:3px;background:rgba(255,255,255,.06)!important;border-radius:13px!important}
+html body .seg button{min-height:34px!important;border-radius:10px!important;font-weight:500}
+html body .seg [aria-pressed=true]{background:var(--tint)!important;color:var(--grn)!important;font-weight:600}
+html body #nwb div,html body .kv div,html body #sv label,html body #sv div{border-color:var(--line);font-size:15px}
+html body #nwb .ac-nw span,html body #nwb .ac-nw b{color:#fff;font-weight:600}
+html body input[type=range]{background:none!important;height:36px;min-height:36px}
+html body input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--grn) var(--p),rgba(255,255,255,.13) var(--p))}
+html body input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}
+html body .w{border-color:var(--line)}html body .w input[type=text]{height:38px;min-height:38px;background:rgba(255,255,255,.07)!important;border-radius:10px;width:92px}
+html body #ac button{background:none;border:1px solid rgba(255,255,255,.12);font-weight:400}
+html body #a-q{height:48px;border-radius:24px;padding:0 18px;background:rgba(255,255,255,.07)!important}html body #f-ask .go{height:48px;border-radius:24px!important}
+/* tab bar */
+html body #tabs{background:rgba(0,0,0,.86)!important;border-top-color:var(--line)!important}
+html body #tabs button{gap:7px!important;font-weight:500!important;color:#77777d!important}
+html body #tabs button svg{width:23px!important;height:23px!important}html body #tabs button[aria-selected=true] svg{stroke-width:2.1}
+html body #tabs button[aria-selected=true]{color:var(--grn)!important}
+html body #tabpill{width:48px;height:30px;border-radius:15px;background:var(--tint)}
+/* finishing */
+html body #spend #amt{background:none!important;box-shadow:none!important}
+html body #hero{margin-bottom:20px}
+html body #v-home .hometiles>#nwc,html body #v-home .hometiles>#nb{min-height:100px!important}
+html body #v-home .hometiles #nb h2{color:var(--mut)!important}
+html body #log .at{margin-right:5px}
+html body .big{margin-top:3px;margin-bottom:4px}
+html body #gl .g:not(.nx):not(.done) .gb{display:none}html body #gl .g{padding:12px 0}html body #gl .g:last-child{padding-bottom:0}
+html body #i-dow{height:auto!important;min-height:0!important}
+html body #v-ins svg circle{stroke-width:5}
+html body #f-ask #a-q{border-radius:24px!important}
+html body .hometiles #nb .pill{min-height:0!important;height:20px;line-height:20px}html body .hometiles #nb h2,html body .hometiles #nwc>span:first-child{line-height:20px}html body .hometiles #nb>.row{min-height:20px;align-items:flex-start}html body .hometiles #nb-on .row{min-height:29px}html body .hometiles #nwc>span:last-child{min-height:29px}
+html body #v-home .hometiles>#nwc,html body #v-home .hometiles>#nb{padding:16px 18px!important;gap:0!important}html body .hometiles #nb-on,html body .hometiles #nb>.row{margin:0!important}
+html body dialog{background:#141415!important;border-radius:24px 24px 0 0}
+html body dialog h2{font-size:20px!important}
+</style>
 <script>
 /* Saves everything on this device only. Nothing is sent anywhere. */
 window.store=(()=>{const K='payday:',subs=[],raw=k=>localStorage.getItem(K+k);
@@ -360,8 +468,8 @@ function draw(){
  const ad=P.adv[c.n];$('advn').hidden=!ad?.amt;if(ad?.amt)$('advn').textContent=nice(c.n)+' check: '+usd(pay(c.n))+' \u00b7 '+usd(ad.amt)+' taken early'+(ad.sav?', in savings':'');
  $('pay').hidden=!(c.due||c.early);$('payh').textContent=c.due?"It's payday":'Paid early?';$('payp').textContent=c.due?'Enter your real balances to reset your spending and update the plan.':'If your check already landed, you can start the new month now.';
  $('redo').hidden=P.check!==c.cur;
- const l=$('log');l.replaceChildren(...[...L].sort((a,b)=>b.ts-a.ts).filter(x=>window.SQ?((x.what+' '+(x.note||'')+' '+x.amt.toFixed(2)+' '+nice(x.day)).toLowerCase().includes(window.SQ)):x.day>=c.cur).slice(0,(all||window.SQ)?60:5).map(x=>{const li=el('li'),b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Remove '+(x.what||'spending')+' '+usd(x.amt,2));b.onclick=()=>{drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)})};const sp=el('span','',x.what||'Spending');const sm=el('small','',nice(day(new Date(x.ts)))+(x.note?' \u00b7 '+x.note:'')+(x.until?' \u00b7 lasts to '+nice(x.until):'')+' \u00b7 ');sm.append(el('em','at ac-'+(x.from||'td'),accN[x.from]||'TD'));sp.append(sm);li.dataset.e=(x.what||'S').trim().charAt(0).toUpperCase();li.onclick=ev=>{if(!ev.target.closest('.x'))openEdit(x)};li.dataset.id=x.id;li.append(sp,el('b','num',usd(x.amt,2)),b);return li}));
- {const td=day(),w0=Date.now()-6*864e5,nw=Date.now(),a=L.filter(x=>day(new Date(x.ts))===td&&x.ts<=nw).reduce((s,x)=>s+x.amt,0),b=L.filter(x=>x.ts>=w0&&x.ts<=nw).reduce((s,x)=>s+x.amt,0);$('tw').textContent='Today '+usd(a,a%1?2:0)+' \u00b7 Last 7 days '+usd(b,b%1?2:0)+' \u00b7 Tap one to edit'}const cnt=L.filter(x=>x.day>=c.cur).length;$('more').hidden=cnt<6;$('none').hidden=cnt>0;$('more').textContent=all?'Show fewer':'Show all '+cnt;
+ const l=$('log');l.replaceChildren(...[...L].sort((a,b)=>b.ts-a.ts).filter(x=>window.SQ?((x.what+' '+(x.note||'')+' '+x.amt.toFixed(2)+' '+nice(x.day)).toLowerCase().includes(window.SQ)):x.day>=c.cur).slice(0,(all||window.SQ)?60:5).map(x=>{const li=el('li'),b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Remove '+(x.what||'spending')+' '+usd(x.amt,2));b.onclick=()=>{drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)})};const sp=el('span','',x.what||'Spending');const sm=el('small');sm.append(el('em','at ac-'+(x.from||'td'),accN[x.from]||'TD'),'  '+nice(day(new Date(x.ts)))+(x.note?', '+x.note:'')+(x.until?', lasts to '+nice(x.until):''));li.classList.add('ac-'+(x.from||'td'));sp.append(sm);li.dataset.e=(x.what||'S').trim().charAt(0).toUpperCase();li.onclick=ev=>{if(!ev.target.closest('.x'))openEdit(x)};li.dataset.id=x.id;li.append(sp,el('b','num',usd(x.amt,2)),b);return li}));
+ {const td=day(),w0=Date.now()-6*864e5,nw=Date.now(),a=L.filter(x=>day(new Date(x.ts))===td&&x.ts<=nw).reduce((s,x)=>s+x.amt,0),b=L.filter(x=>x.ts>=w0&&x.ts<=nw).reduce((s,x)=>s+x.amt,0);$('tw').textContent=usd(a,a%1?2:0)+' today, '+usd(b,b%1?2:0)+' in the last 7 days'}const cnt=L.filter(x=>x.day>=c.cur).length;$('more').hidden=cnt<6;$('none').hidden=cnt>0;$('more').textContent=all?'Show fewer':'Show all '+cnt;
  const hit=c.rows.find(x=>x[1]>=P.goal);$('gn').textContent=usd(Math.round(Math.max(0,c.worth)));$('gt2').textContent='of '+usd(P.goal);$('gb').style.width=Math.min(100,Math.max(0,P.goal?c.worth/P.goal*100:0))+'%';goalsDraw(c);$('gp').textContent=c.now>=P.goal?'You hit your goal.':hit?'On pace to pass it on '+nice(hit[0])+', on your current pay.':'Not on pace yet. Lower your limit or add income.';
  countTo($('nww'),Math.round(c.worth));$('nwa').textContent=P.balAt?'Entered '+nice(day(new Date(P.balAt)))+', minus what you\'ve logged since':'None yet';
  const B0=bal(),kv=(id,a)=>$(id).replaceChildren(...a.map(([t,v])=>{const d=el('div');d.append(el('span','',t),el('b','num',v));return d}));
@@ -530,7 +638,7 @@ function what(){
 $('w-from').onchange=()=>{fresh=false;what()};$('wz').onclick=()=>{fresh=true;$('w-from').replaceChildren();what()};
 const V=['home','ins','graph','plan','if','ask'],pos={};let at0='home';
 const RMO=matchMedia('(prefers-reduced-motion: reduce)');
-let pill=null;function movePill(instant){if(!pill)return;const b=$('t-'+at0),sv=b&&b.querySelector('svg');if(!sv||!b.offsetWidth)return;const r=$('tabs').getBoundingClientRect(),q=sv.getBoundingClientRect(),x=q.left-r.left+q.width/2-29,y=q.top-r.top+q.height/2-17;if(instant||RMO.matches)pill.style.transition='none';pill.style.transform='translate3d('+x+'px,'+y+'px,0)';pill.style.opacity=1;if(instant||RMO.matches){void pill.offsetWidth;pill.style.transition=''}}
+let pill=null;function movePill(instant){if(!pill)return;const b=$('t-'+at0),sv=b&&b.querySelector('svg');if(!sv||!b.offsetWidth)return;const r=$('tabs').getBoundingClientRect(),q=sv.getBoundingClientRect(),x=q.left-r.left+q.width/2-24,y=q.top-r.top+q.height/2-15;if(instant||RMO.matches)pill.style.transition='none';pill.style.transform='translate3d('+x+'px,'+y+'px,0)';pill.style.opacity=1;if(instant||RMO.matches){void pill.offsetWidth;pill.style.transition=''}}
 const tab=i=>{const dir=V.indexOf(i)-V.indexOf(at0),same=i===at0;pos[at0]=scrollY;if(same)pos[i]=0;at0=i;for(const k of V){$('v-'+k).hidden=k!==i;$('t-'+k).setAttribute('aria-selected',k===i)}$('hc').hidden=i!=='plan';$('bk').hidden=i!=='plan';if(i==='graph'){gi=null;graph()}if(i==='ins')insDraw();what();
  if(same){scrollTo({top:0,behavior:RMO.matches?'auto':'smooth'});return}
  scrollTo(0,pos[i]||0);
@@ -614,7 +722,7 @@ function road(){const c=calc(),R=P.road||{},nx=RM.find(x=>!R[x[0]]);$('rm-p').te
 const NBM=[7,14,30,60,90,180,365],nbDays=()=>P.nb?Math.max(0,Math.floor((Date.now()-P.nb.start)/864e5)):0;
 function nbd(){const n=P.nb;$('nb-on').hidden=!n;$('nb-off').hidden=!!n;$('nb-b').textContent=n?'Edit':'Set up';if(!n)return;
  const days=nbDays(),kept=Math.floor(days/7*n.wk),goal=NBM.find(x=>x>days)||days+30,prev=[0,...NBM].filter(x=>x<=days).pop();
- countTo($('nb-k'),kept);$('nb-d').textContent=days;$('nb-s').textContent='kept, at '+usd(n.wk)+' a week';
+ countTo($('nb-k'),kept);$('nb-d').textContent=days;$('nb-dl').textContent=days===1?'day':'days';$('nb-s').textContent='kept, at '+usd(n.wk)+' a week';
  $('nb-f').style.width=Math.min(100,(days-prev)/Math.max(1,goal-prev)*100)+'%';
  $('nb-n').textContent='Next: '+goal+' days, '+usd(Math.floor(goal/7*n.wk))+' kept'+(n.best>days?' \u00b7 best '+n.best+' days':'')}
 $('nb-b').onclick=()=>{if(!ready)return;$('nb-sd').value=day(new Date(P.nb?.start||Date.now()));$('nb-sd').max=day();$('nb-w').value=P.nb?.wk??100;$('nb-r').hidden=!P.nb;$('f-nb').querySelector('.bad').textContent='';$('d-nb').showModal()};closer('d-nb');
