@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="37"><head><meta charset="utf-8">
+<html lang="en" data-v="38"><head><meta charset="utf-8">
 <title>Payday plan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Payday plan"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#000000">
 <style>
@@ -32,7 +32,7 @@ input,select{background:var(--up);padding:0 14px;-webkit-appearance:none;appeara
 <style>#em{text-align:center;padding:36px 22px;margin-top:40px}#em img{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 22px}#em button{width:100%;min-height:58px;border-radius:18px;font-size:18px;margin-top:22px}.empty #tabs,.empty #v-home,.empty #hc,.empty #note{display:none!important}body:not(.empty) #em{display:none}</style>
 <section id="em" class="card"><img src="icon-180.png" alt=""><h1>Payday plan</h1><p class="mut" style="margin-top:10px">One step left: copy your code from the chat, then tap below.</p><button id="em-b" type="button" class="go">Load my numbers</button></section>
 <div id="v-home" role="tabpanel" aria-labelledby="t-home">
-<header><h1>Payday plan</h1><form id="hq" class="uq" role="search"><svg class="ln" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="hq-i" class="vh">Ask anything</label><input id="hq-i" autocomplete="off" enterkeyhint="go" placeholder="Ask anything"><button>Ask</button></form></header>
+<header><h1>Payday plan</h1><div id="tick"></div><form id="hq" class="uq" role="search"><svg class="ln" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="hq-i" class="vh">Ask anything</label><input id="hq-i" autocomplete="off" enterkeyhint="go" placeholder="Ask anything"><button>Ask</button></form></header>
 <style>#gauge{position:relative;max-width:360px;margin:10px auto 0;text-align:center}#gauge svg{width:100%;height:auto}#gauge path{fill:none;stroke-width:18;stroke-linecap:round}#bar{stroke:var(--grn);transition:stroke-dasharray .6s cubic-bezier(.3,.8,.3,1)}.low #bar{stroke:var(--red)}
 #gin{position:absolute;inset:auto 0 0}#left{font-size:clamp(58px,18vw,74px);line-height:1;font-weight:700;letter-spacing:-.045em}#gin p{color:var(--mut);font-size:15px}#hero .row{padding:14px 8px 0;font-size:15px;color:var(--mut)}
 #pay{background:var(--grn);color:#000}#pay button{background:#000;color:#fff;width:100%;margin-top:14px;min-height:50px}#pay p{font-size:15px;margin-top:4px}</style>
@@ -415,6 +415,40 @@ html body #v-home .hometiles>#nwc,html body #v-home .hometiles>#nb{padding:16px 
 html body dialog{background:#141415!important;border-radius:24px 24px 0 0}
 html body dialog h2{font-size:20px!important}
 </style>
+<style id="motion">
+:root{--e:cubic-bezier(.22,1,.36,1);--s:cubic-bezier(.32,.72,0,1)}
+html body [role=tabpanel]:not([hidden])>*{animation:none}
+html body button:is(button,#_,#_ #_){transition:transform .4s var(--e),background-color .22s,color .22s,border-color .22s,opacity .22s}
+html body button:is(button,#_,#_ #_):active{transform:scale(.96);transition-duration:.09s}
+html body #tabs button:is(button,#_,#_ #_):active{transform:scale(.92)}
+html body #tabpill{transition:transform .46s var(--s),opacity .2s}
+html body #bar{transition:stroke-dasharray 1s var(--e),opacity .3s}
+html body #toast{transition:opacity .25s,transform .5s var(--e)}
+html body #log li{transition:transform .34s var(--e),background-color .2s,opacity .2s}
+html body #gb,html body #nb-bar i{transition:width .9s var(--e)}
+.gb i,#gb,.tl i,#cats i{transform-origin:0 50%}.dw i{transform-origin:50% 100%}
+/* sheets slide up, and back down when closed */
+html body dialog[open]{animation:shUp .5s var(--s)}html body dialog::backdrop{animation:bdIn .3s ease-out}
+html body dialog.cls{pointer-events:none}html body dialog.cls::backdrop{opacity:0;transition:opacity .24s}
+@keyframes shUp{from{transform:translateY(100%)}}@keyframes bdIn{from{opacity:0}}
+@media(min-width:601px){@keyframes shUp{from{opacity:0;transform:scale(.96)}}}
+/* one pill that slides between graphs */
+html body .seg{position:relative}html body .seg button{position:relative;z-index:1}html body .seg [aria-pressed=true]{background:none!important}
+.segp{position:absolute;left:0;top:0;border-radius:10px;background:var(--tint);opacity:0;pointer-events:none;transition:transform .42s var(--s),width .42s var(--s)}
+.pin #pie{animation:pin2 .7s var(--e)}@keyframes pin2{from{opacity:0;transform:rotate(-30deg) scale(.92)}}
+.pin #pl div{animation-timing-function:var(--e)}
+html body #mic.on{animation:ring 1.5s ease-out infinite}@keyframes ring{from{box-shadow:0 0 0 0 rgba(255,69,58,.5)}to{box-shadow:0 0 0 16px rgba(255,69,58,0)}}
+/* the line under the greeting */
+#tick{position:relative;height:42px;margin-top:5px}
+html body .tk:is(.tk,#_,#_ #_){position:absolute;inset:0 0 auto 0;width:100%;height:auto;max-height:42px;min-height:0;padding:0;margin:0;overflow:hidden;background:none!important;border-radius:0;text-align:left;font-size:15px;line-height:21px;font-weight:400;color:#c7c7cc;text-decoration:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;-webkit-tap-highlight-color:transparent}
+.tk b{font-weight:600;color:var(--grn);margin-right:7px}.tk small{font-size:13px;color:var(--mut);margin-left:7px;white-space:nowrap}
+.tk:active{transform:none!important;opacity:.6}
+/* iPhone: no zoom when typing, no long-press menus, easier taps */
+html body #what:is(#what,#_ #_),html body #sq:is(#sq,#_ #_),html body #ldp:is(#ldp,#_ #_){font-size:16px!important}
+html body button,html body a{-webkit-touch-callout:none}
+html body #nb-b{position:relative}html body #nb-b::after{content:"";position:absolute;inset:-13px -16px}
+@media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after,html body dialog::backdrop{animation:none!important;transition:none!important}}
+</style>
 <script>
 /* Saves everything on this device only. Nothing is sent anywhere. */
 window.store=(()=>{const K='payday:',subs=[],raw=k=>localStorage.getItem(K+k);
@@ -467,7 +501,7 @@ function draw(){
  const ad=P.adv[c.n];$('advn').hidden=!ad?.amt;if(ad?.amt)$('advn').textContent=nice(c.n)+' check: '+usd(pay(c.n))+' \u00b7 '+usd(ad.amt)+' taken early'+(ad.sav?', in savings':'');
  $('pay').hidden=!(c.due||c.early);$('payh').textContent=c.due?"It's payday":'Paid early?';$('payp').textContent=c.due?'Enter your real balances to reset your spending and update the plan.':'If your check already landed, you can start the new month now.';
  $('redo').hidden=P.check!==c.cur;
- const l=$('log');l.replaceChildren(...[...L].sort((a,b)=>b.ts-a.ts).filter(x=>window.SQ?((x.what+' '+(x.note||'')+' '+x.amt.toFixed(2)+' '+nice(x.day)).toLowerCase().includes(window.SQ)):x.day>=c.cur).slice(0,(all||window.SQ)?60:5).map(x=>{const li=el('li'),b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Remove '+(x.what||'spending')+' '+usd(x.amt,2));b.onclick=()=>{drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)})};const sp=el('span','',x.what||'Spending');const sm=el('small');sm.append(el('em','at ac-'+(x.from||'td'),accN[x.from]||'TD'),'  '+nice(day(new Date(x.ts)))+(x.note?', '+x.note:'')+(x.until?', lasts to '+nice(x.until):''));li.classList.add('ac-'+(x.from||'td'));sp.append(sm);li.dataset.e=(x.what||'S').trim().charAt(0).toUpperCase();li.onclick=ev=>{if(!ev.target.closest('.x'))openEdit(x)};li.dataset.id=x.id;li.append(sp,el('b','num',usd(x.amt,2)),b);return li}));
+ const l=$('log'),l0=tops(l.children);l.replaceChildren(...[...L].sort((a,b)=>b.ts-a.ts).filter(x=>window.SQ?((x.what+' '+(x.note||'')+' '+x.amt.toFixed(2)+' '+nice(x.day)).toLowerCase().includes(window.SQ)):x.day>=c.cur).slice(0,(all||window.SQ)?60:5).map(x=>{const li=el('li'),b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Remove '+(x.what||'spending')+' '+usd(x.amt,2));b.onclick=()=>{drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)})};const sp=el('span','',x.what||'Spending');const sm=el('small');sm.append(el('em','at ac-'+(x.from||'td'),accN[x.from]||'TD'),'  '+nice(day(new Date(x.ts)))+(x.note?', '+x.note:'')+(x.until?', lasts to '+nice(x.until):''));li.classList.add('ac-'+(x.from||'td'));sp.append(sm);li.dataset.e=(x.what||'S').trim().charAt(0).toUpperCase();li.onclick=ev=>{if(!ev.target.closest('.x'))openEdit(x)};li.dataset.id=x.id;li.append(sp,el('b','num',usd(x.amt,2)),b);return li}));settle(l.children,l0,true);
  {const td=day(),w0=Date.now()-6*864e5,nw=Date.now(),a=L.filter(x=>day(new Date(x.ts))===td&&x.ts<=nw).reduce((s,x)=>s+x.amt,0),b=L.filter(x=>x.ts>=w0&&x.ts<=nw).reduce((s,x)=>s+x.amt,0);$('tw').textContent=usd(a,a%1?2:0)+' today, '+usd(b,b%1?2:0)+' in the last 7 days'}const cnt=L.filter(x=>x.day>=c.cur).length;$('more').hidden=cnt<6;$('none').hidden=cnt>0;$('more').textContent=all?'Show fewer':'Show all '+cnt;
  const hit=c.rows.find(x=>x[1]>=P.goal);$('gn').textContent=usd(Math.round(Math.max(0,c.worth)));$('gt2').textContent='of '+usd(P.goal);$('gb').style.width=Math.min(100,Math.max(0,P.goal?c.worth/P.goal*100:0))+'%';goalsDraw(c);$('gp').textContent=c.now>=P.goal?'You hit your goal.':hit?'On pace to pass it on '+nice(hit[0])+', on your current pay.':'Not on pace yet. Lower your limit or add income.';
  countTo($('nww'),Math.round(c.worth));$('nwa').textContent=P.balAt?'Entered '+nice(day(new Date(P.balAt)))+', minus what you\'ve logged since':'None yet';
@@ -477,7 +511,7 @@ function draw(){
  const line=(w,d,tot,sm)=>{const m=el('em','num');m.append(el('b','',tot),el('small','',sm));w.append(el('span','',nice(d)),m);return w};
  const done=Object.entries(P.moves).sort().map(([d,m])=>{const w=el('label'),b=el('input');b.type='checkbox';b.id='mv-'+d;b.checked=!!m.ts;b.onchange=()=>change({...P,moves:{...P.moves,[d]:{amt:m.amt,ts:b.checked?Date.now():0}}},(b.checked?'Moved to savings for ':'Unticked savings for ')+nice(d));w.append(b);return line(w,d,P.hist[d]!=null?usd(Math.round(P.hist[d])):'',(b.checked?'Saved ':'Save ')+usd(m.amt))});
  $('sv').replaceChildren(...done,...c.rows.map(x=>line(el('div'),x[0],usd(Math.round(x[1])),'Save about '+usd(Math.round(x[2])))));
- $('svt').textContent=usd(Math.floor(c.saved))+' saved';graph();what();pie();stand();road();nbd();billsDraw();favDraw();stkDraw();stkAsk();srtDraw();if(!$('v-ins').hidden)insDraw()}
+ $('svt').textContent=usd(Math.floor(c.saved))+' saved';graph();what();pie();stand();road();nbd();billsDraw();favDraw();stkDraw();stkAsk();srtDraw();tkStart();if(!$('v-ins').hidden)insDraw()}
 const anchors=()=>P.anch.length?P.anch:P.balAt?[{at:P.balAt,v:P.td+P.c1-P.cards}]:[];
 const anchor=v=>[...anchors(),{at:Date.now(),v:Math.round(v*100)/100}].slice(-150);
 const worthAt=ms=>{const A=anchors();let a=A[0],k=0;A.forEach((x,i)=>{if(x.at<=ms){a=x;k=i}});if(!a)return 0;let b=day(new Date(a.at)),got=0;if(k===A.length-1&&P.check>b)b=P.check;for(let p=nextPay(b);p<=day(new Date(ms));p=nextPay(p))got+=pay(p);
@@ -636,15 +670,30 @@ function what(){
  $('wt').replaceChildren(...rows.map(x=>{const d=el('div','wr num');d.append(el('span','',nice(x[0])),el('b','',usd(Math.round(x[1]))),el('span','',dif(x[2])));return d}))}
 $('w-from').onchange=()=>{fresh=false;what()};$('wz').onclick=()=>{fresh=true;$('w-from').replaceChildren();what()};
 const V=['home','ins','graph','plan','if','ask'],pos={};let at0='home';
-const RMO=matchMedia('(prefers-reduced-motion: reduce)');
+const RMO=matchMedia('(prefers-reduced-motion: reduce)'),EZ='cubic-bezier(.22,1,.36,1)',moves=()=>!RMO.matches&&!document.hidden&&!!document.body.animate;
+const vis=v=>[...v.children].filter(e=>e.tagName!=='STYLE'&&!e.hidden&&e.getClientRects().length);
+function enter(v,x,y,d=16){if(!moves())return;vis(v).slice(0,8).forEach((e,k)=>{e.getAnimations().forEach(a=>a.cancel());e.animate([{transform:'translate3d('+x+'px,'+y+'px,0)'},{transform:'none'}],{duration:560,delay:k*d,easing:EZ,fill:'backwards'});e.animate([{opacity:0},{opacity:1}],{duration:y?420:190,delay:k*d,easing:'ease-out',fill:'backwards'})})}
+function grow(v){if(!moves())return;const g=(q,f,s)=>v.querySelectorAll(q).forEach((b,k)=>b.animate([{transform:f},{transform:'none'}],{duration:850,delay:140+k*s,easing:EZ,fill:'backwards'}));g('.gb i,#gb,.tl i,#cats i','scaleX(0)',45);g('.dw i','scaleY(0)',35);
+ const r=v.querySelector('#i-rf');if(r)r.animate([{strokeDasharray:'0 100'},{strokeDasharray:r.getAttribute('stroke-dasharray')}],{duration:1000,delay:160,easing:EZ,fill:'backwards'})}
+const sweep=()=>{if(moves())$('g').animate([{clipPath:'inset(-14px 100% -14px -14px)'},{clipPath:'inset(-14px -14px -14px -14px)'}],{duration:950,easing:'cubic-bezier(.45,0,.1,1)'})};
+/* slide things to where they moved instead of jumping */
+const tops=a=>new Map([...a].filter(e=>e.getClientRects().length).map(e=>[e.dataset?.id||e,e.getBoundingClientRect().top])),born=new Map;
+function settle(a,m,fade){if(!m.size||!moves())return;const t=performance.now();for(const e of a){if(!e.getClientRects().length)continue;const k=e.dataset?.id||e,o=m.get(k),n=e.getBoundingClientRect().top,b=born.get(k);
+  if(o==null||(b&&t-b<480)){if(fade){if(o==null)born.set(k,t);const q=e.animate([{opacity:0,transform:'translateY(-12px) scale(.98)'},{opacity:1,transform:'none'}],{duration:520,easing:EZ});if(o!=null)q.currentTime=t-b}}
+  else if(Math.abs(o-n)>1&&Math.abs(o-n)<600)e.animate([{transform:'translateY('+(o-n)+'px)'},{transform:'none'}],{duration:520,easing:EZ})}}
+/* sheets slide away before they close */
+for(const d of document.querySelectorAll('dialog')){const cl=d.close.bind(d),op=d.showModal.bind(d);let end=null;d.showModal=()=>{end?.();op()};d.close=()=>{if(!d.open||end)return;if(!moves()){cl();return}const wide=innerWidth>600,a=d.animate([{opacity:1,transform:'none'},wide?{opacity:0,transform:'scale(.97)'}:{opacity:1,transform:'translateY(100%)'}],{duration:wide?180:280,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'});d.classList.add('cls');const t=setTimeout(()=>end?.(),360);end=()=>{end=null;clearTimeout(t);cl();a.cancel();d.classList.remove('cls')};a.onfinish=()=>end?.()}}
+/* iPhones don't vibrate from the web; flipping a hidden switch gives the same light tap */
+const hp=el('label','vh');{const i=el('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;hp.append(i);hp.setAttribute('aria-hidden','true');document.body.append(hp)}
+const buzz=n=>{try{if(navigator.vibrate)navigator.vibrate(n);else hp.click()}catch(e){}};for(const i of['chips','acc','tabs'])$(i).addEventListener('click',e=>{if(e.target.closest('button'))buzz(6)});$('tick').addEventListener('click',e=>{if(e.target===$('tick'))$('tick').lastElementChild?.click()});
+let sgp=null;function moveSeg(now){const b=document.querySelector('.seg [aria-pressed=true]');if(!b||!b.offsetWidth)return;if(!sgp){sgp=el('span','segp');b.parentNode.prepend(sgp);now=true}if(now)sgp.style.transition='none';sgp.style.width=b.offsetWidth+'px';sgp.style.height=b.offsetHeight+'px';sgp.style.transform='translate3d('+b.offsetLeft+'px,'+b.offsetTop+'px,0)';sgp.style.opacity=1;if(now){void sgp.offsetWidth;sgp.style.transition=''}}
 let pill=null;function movePill(instant){if(!pill)return;const b=$('t-'+at0),sv=b&&b.querySelector('svg');if(!sv||!b.offsetWidth)return;const r=$('tabs').getBoundingClientRect(),q=sv.getBoundingClientRect(),x=q.left-r.left+q.width/2-24,y=q.top-r.top+q.height/2-15;if(instant||RMO.matches)pill.style.transition='none';pill.style.transform='translate3d('+x+'px,'+y+'px,0)';pill.style.opacity=1;if(instant||RMO.matches){void pill.offsetWidth;pill.style.transition=''}}
 const tab=i=>{const dir=V.indexOf(i)-V.indexOf(at0),same=i===at0;pos[at0]=scrollY;if(same)pos[i]=0;at0=i;for(const k of V){$('v-'+k).hidden=k!==i;$('t-'+k).setAttribute('aria-selected',k===i)}$('hc').hidden=i!=='plan';$('bk').hidden=i!=='plan';if(i==='graph'){gi=null;graph()}if(i==='ins')insDraw();what();
  if(same){scrollTo({top:0,behavior:RMO.matches?'auto':'smooth'});return}
  scrollTo(0,pos[i]||0);
  movePill();
- if(!RMO.matches&&document.body.animate){const pv=$('v-'+i),dx=dir>0?1:-1;pv.getAnimations().forEach(a=>a.cancel());pv.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
-  [...pv.children].filter(e=>e.tagName!=='STYLE'&&!e.hidden&&e.getClientRects().length).slice(0,9).forEach((e,k)=>{e.getAnimations().forEach(a=>a.cancel());e.animate([{opacity:0,transform:'translate3d('+dx*64+'px,16px,0) scale(.95)'},{opacity:1,transform:'none'}],{duration:620,delay:k*50,easing:'cubic-bezier(.17,1.3,.3,1)',fill:'backwards'})});
-  $('t-'+i).querySelector('svg')?.animate([{transform:'scale(.7) rotate('+dx*-8+'deg)'},{transform:'scale(1.2) rotate(0)',offset:.55},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.3,1.2,.4,1)'})}};
+ if(i==='graph'){moveSeg(true);if(!$('g').closest('section').hidden)sweep()}
+ enter($('v-'+i),dir>0?34:-34,0);grow($('v-'+i));if(moves())$('t-'+i).querySelector('svg')?.animate([{transform:'scale(.84)'},{transform:'none'}],{duration:420,easing:EZ})};
 $('nwc').onclick=()=>{$('m-worth').click();tab('graph')};
 for(const k of V)$('t-'+k).onclick=()=>tab(k);
 let sw=null;
@@ -758,7 +807,7 @@ const vread=raw=>{const[pf,t]=payWith((raw||'').trim()),n=t&&readAmt(t);if(!n||!
  return{amt:n.amt,cat:!!cat,what:cat?(cat[1].length>1?'Eating out':cat[1][0]):lab?cap1(lab):'Spending',from:pf==null?acct:pf==='td'?'':pf}};
 const vlog=raw=>{if(!(raw||'').trim()||!ready)return false;const x=vread(raw);if(!x){vs('Didn\'t catch an amount. Try something like "12 on gas".');return false}
  const ts=Date.now(),sp=withA({id:'s'+ts+Math.random().toString(36).slice(2,6),amt:x.amt,what:x.what,ts,day:eff()},x.from);
- add(sp);setAcc('');note('Added '+named(sp),{k:'add',x:sp});vs('Logged '+usd(sp.amt,2)+' for '+x.what+(sp.from?' on '+accN[sp.from]:'')+'. '+usd(Math.floor(calc().left))+' left.');toast('Logged '+named(sp)+accT(sp),true);navigator.vibrate?.(12);return true};
+ add(sp);setAcc('');note('Added '+named(sp),{k:'add',x:sp});vs('Logged '+usd(sp.amt,2)+' for '+x.what+(sp.from?' on '+accN[sp.from]:'')+'. '+usd(Math.floor(calc().left))+' left.');toast('Logged '+named(sp)+accT(sp),true);buzz(12);return true};
 let vT;const vsub=()=>{clearTimeout(vT);if(!$('vq').value.trim())return false;if(!vlog($('vq').value))return false;$('vq').blur();$('vq').value='';$('vbox').hidden=true;$('mic').classList.remove('on');setTimeout(()=>{if($('vbox').hidden)$('vq').value=''},400);return true};
 const typeIt=()=>{clearTimeout(vT);$('vq').value='';$('vbox').hidden=false;$('mic').classList.add('on');$('vq').focus();vs('Tap the mic on your keyboard and say it, like "one hundred five dot forty-two on gas". It logs by itself when you stop.')};
 let recT;const micOff=()=>{clearTimeout(recT);rec=null;$('mic').classList.remove('on');$('mic').setAttribute('aria-pressed','false')};
@@ -786,18 +835,18 @@ const ver=document.documentElement.dataset.v;document.addEventListener('visibili
 const CATL=['Eating out','Gas','Groceries','Dates','Going out','Nicotine','Weed','Parking / Metro','Subscriptions','Zelle','Other'];
 const EMO={};
 
-const CNT=new WeakMap;function countTo(e,v){const f=CNT.has(e)?CNT.get(e):0;CNT.set(e,v);if(f===v||matchMedia('(prefers-reduced-motion: reduce)').matches){e.textContent=usd(v);return}const t0=performance.now(),D=700,st=tt=>{if(CNT.get(e)!==v)return;const k=Math.min(1,(tt-t0)/D),q=1-Math.pow(1-k,3);e.textContent=usd(Math.round(f+(v-f)*q));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+const CNT=new WeakMap;function countTo(e,v){const f=CNT.has(e)?CNT.get(e):0;CNT.set(e,v);if(f===v||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){e.textContent=usd(v);return}setTimeout(()=>{if(CNT.get(e)===v)e.textContent=usd(v)},1300);const t0=performance.now(),D=1000,st=tt=>{if(CNT.get(e)!==v)return;const k=Math.min(1,(tt-t0)/D),q=k<1?1-Math.pow(2,-10*k):1;e.textContent=usd(Math.round(f+(v-f)*q));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 let tT;const toast=(t,undo)=>{$('toast-t').textContent=t;$('toast-u').hidden=!undo;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),4200)};
 $('toast-u').onclick=()=>{$('undo').click();$('toast').classList.remove('on')};
 let ldate='';const yday=()=>{const n=new Date;return day(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1))};
 const setLd=d=>{ldate=!d||d===day()?'':d;for(const b of $('ld').querySelectorAll('button'))b.setAttribute('aria-pressed',String((b.dataset.d==='0'&&!ldate)||(b.dataset.d==='1'&&ldate===yday())));const pk=!!ldate&&ldate!==yday();$('ldl').textContent=pk?nice(ldate):'Pick a day';$('ld').querySelector('.ldp').classList.toggle('on',pk)};
 for(const b of $('ld').querySelectorAll('button'))b.onclick=()=>setLd(b.dataset.d==='1'?yday():day());
 $('ldp').max=day();$('ldp').onchange=()=>{const v=$('ldp').value;if(v&&v<=day())setLd(v)};
-for(const b of $('qa').children)b.onclick=()=>{const v=read('amt');$('amt').value=String(Math.round(((v>0?v:0)+Number(b.dataset.v))*100)/100);$('err').textContent='';navigator.vibrate?.(8)};
+for(const b of $('qa').children)b.onclick=()=>{const v=read('amt');$('amt').value=String(Math.round(((v>0?v:0)+Number(b.dataset.v))*100)/100);$('err').textContent='';buzz(8)};
 $('spend').onsubmit=e=>{e.preventDefault();if(!ready)return;const a=read('amt');if(!(a>0)){$('err').textContent='Enter an amount above zero.';$('amt').focus();return}
  $('err').textContent='';const nt=$('what').value.trim().slice(0,60);let what=pick;if(!what||what==='Other'){const c=nt?catOf(' '+nt.toLowerCase()+' '):null;what=c?(c[1].length>1?'Eating out':c[1][0]):nt?cap1(nt):(pick||'')}
  const ts0=Date.now(),ts=ldate?+at(ldate)+12*36e5:ts0,sp=withA({id:'s'+ts0+Math.random().toString(36).slice(2,6),amt:a,what,ts,day:ldate||eff()});if(nt&&what!==cap1(nt))sp.note=nt;
- add(sp);note('Added '+named(sp),{k:'add',x:sp});toast('Logged '+usd(a,a%1?2:0)+(what?' · '+what:'')+(ldate?' · '+nice(ldate):'')+accT(sp),true);navigator.vibrate?.(12);setAcc('');$('spend').reset();pick='';mark();setLd('');document.activeElement?.blur()};
+ add(sp);note('Added '+named(sp),{k:'add',x:sp});toast('Logged '+usd(a,a%1?2:0)+(what?' · '+what:'')+(ldate?' · '+nice(ldate):'')+accT(sp),true);buzz(12);setAcc('');$('spend').reset();pick='';mark();setLd('');document.activeElement?.blur()};
 let ed=null;$('e-cat').append(...CATL.map(c=>{const o=el('option','',c);o.value=c;return o}));
 function openEdit(x){ed=x;for(const o of $('e-cat').querySelectorAll('[data-tmp]'))o.remove();if(x.what&&!CATL.includes(x.what)){const o=el('option','',x.what);o.value=x.what;o.dataset.tmp='1';$('e-cat').prepend(o)}$('e-amt').value=x.amt;$('e-cat').value=x.what||'Other';$('e-note').value=x.note||'';$('e-day').value=x.day;$('e-day').max=day();$('e-until').min=x.day;$('e-until').value=x.until||'';$('e-from').value=x.from||'td';$('f-ed').querySelector('.bad').textContent='';$('d-ed').showModal()}
 closer('d-ed');
@@ -807,7 +856,28 @@ $('f-ed').onsubmit=e=>{e.preventDefault();if(!ed)return;const a=read('e-amt'),d=
 $('e-del').onclick=()=>{if(!ed)return;const x=ed;drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)});toast('Removed '+named(x),true);$('d-ed').close()};
 $('k-paste').onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(!t)throw 0;$('k-in').value=t;$('f-key').requestSubmit()}catch(e){$('k-err').textContent='Could not read the clipboard. Hold your finger in the box below, tap Paste, then tap Save.';$('k-in').focus()}};
 $('hq').onsubmit=e=>{e.preventDefault();const q=$('hq-i').value.trim();if(!q)return;$('hq-i').value='';$('hq-i').blur();tab('ask');ask(q)};
-{const hr=new Date().getHours();$('v-home').querySelector('h1').textContent=hr<5?'Good evening':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}
+{const hr=new Date().getHours();$('v-home').querySelector('h1').textContent=(hr<5?'Good evening':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', John'}
+/*NEWS*/const NK='news-cache';async function news(){let c=null;try{c=JSON.parse(localStorage.getItem(NK))}catch(e){}if(c&&Date.now()-c.at<3*36e5)return c.n;
+ const J=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout?.(9000)});if(!r.ok)throw 0;return r.json()},T=h=>new DOMParser().parseFromString(String(h),'text/html').body.textContent.replace(/\s+/g,' ').trim(),wp=(h,k,s)=>J('https://'+h+'/wp-json/wp/v2/posts?per_page='+k+'&_fields=title,link').then(a=>a.map(x=>({t:T(x.title.rendered),u:x.link,s})));
+ const R=await Promise.allSettled([wp('www.goodnewsnetwork.org',30,'Good News Network'),wp('www.positive.news',20,'Positive News').then(a=>a.map(x=>{const t=x.t.replace(/^What went right this week: /,'').replace(/,? plus more$/,'');return{...x,t:t.charAt(0).toUpperCase()+t.slice(1)}})),J('https://api.spaceflightnewsapi.net/v4/articles/?limit=12&news_site=NASA,Spaceflight%20Now').then(o=>o.results.map(x=>({t:T(x.title),u:x.url,s:x.news_site,k:'Space news'})))]);
+ const L3=R.map((r,i)=>r.status==='fulfilled'?r.value.filter(newsOk).slice(0,[8,4,2][i]):[]),n=[];for(let i=0;i<8;i++)for(const a of L3)if(a[i])n.push(a[i]);
+ if(n.length){try{localStorage.setItem(NK,JSON.stringify({at:Date.now(),n}))}catch(e){}return n}return c?c.n:[]}/*END NEWS*/
+const newsOk=x=>x&&typeof x.t==='string'&&x.t.length>18&&x.t.length<=78&&/^https:\/\//.test(x.u||'')&&!/^[\u201c"]|good news in history|horoscope|cancer|diabet|alzheim|disease|dying|\bdie[sd]?\b|dead|death|kill|\bwars?\b|crash|emergency|fail|attack|shoot|surviv|disaster|setback|suicid|injur|palliative|abuse|victim|thermal|\bissue|delay|scrub|coverage|to cover|buying this|gifts?\b|sponsor|apod|\bblog\b|sols \d|contract/i.test(x.t);
+const FACTS=['Octopuses have three hearts.','Sharks have been around longer than trees.','A day on Venus is longer than its year.','There are more ways to shuffle a deck of cards than atoms on Earth.','Bananas are berries. Strawberries aren\'t.','Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.','Oxford was teaching students before the Aztecs founded their capital.','Sunlight takes about eight minutes to reach you.','Scotland\'s national animal is the unicorn.','The Eiffel Tower can grow about six inches in summer heat.','Wombats make cube-shaped poop.','Saturn is so light for its size that it would float in water.','Hummingbirds can fly backwards.','Lightning is about five times hotter than the surface of the Sun.','Butterflies taste with their feet.','A group of flamingos is called a flamboyance.','Sea otters sometimes hold hands while they sleep.','Your phone has over a million times the memory of the computer that landed on the Moon.','In one study, a new habit took about 66 days to stick.','Colonel Sanders was 62 when he started franchising KFC.','Vera Wang started designing clothes at 40.','Warren Buffett made most of his fortune after turning 60.','$5 a day is $1,825 a year.','$20 a week is $1,040 a year.','At 4% a year, money doubles in about 18 years.','$200 a month for five years is $12,000, before any interest.','Saving on payday, before you spend, is called paying yourself first.'];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wins=()=>{if(!ready)return[];const c=calc(),o=[],t10=v=>usd(Math.floor(v/10)*10),up=(i,f)=>{const r=c.rows[i];if(r&&r[1]>0)o.push(f(t10(r[1]),nice(r[0])))};
+ up(0,(v,d)=>'Stay on plan and you have about '+v+' on '+d+'.');if(c.left>0)o.push(usd(Math.floor(c.left/c.days))+' a day carries you to '+nice(c.n)+'.');up(2,(v,d)=>'Stick with it and '+d+' looks like '+v+'.');
+ if(P.nb){const n=nbDays(),k=Math.floor(n/7*P.nb.wk),g=NBM.find(x=>x>n);if(k>0)o.push(usd(k)+' kept by not betting, and counting.');if(n>0&&g)o.push(n+(n===1?' day':' days')+' without betting. Next stop: '+g+'.')}
+ if(c.saved>=1)o.push(usd(Math.floor(c.saved))+' is already in savings.');const h=c.rows.find(x=>x[1]>=P.goal);if(c.worth>=P.goal)o.push('You hit your '+usd(P.goal)+' goal.');else if(h)o.push('On pace to pass '+usd(P.goal)+' on '+nice(h[0])+'.');return o};
+let tkN=[],tkF=mix(FACTS),tkI=0,tkT=0;const tkC={w:0,n:0,f:0},tkAt=(k,a)=>a.length?a[tkC[k]++%a.length]:null;
+function tkNext(){const k='wnfnwf'[tkI++%6];let x;if(k==='w'&&(x=tkAt('w',wins())))return{k:'You',t:x};if(k==='n'&&(x=tkAt('n',tkN)))return{k:'Good news',...x};return{k:'Did you know',t:tkAt('f',tkF)}}
+function tkShow(){const h=$('tick'),it=tkNext(),n=el(it.u?'a':'button','tk'),was=[...h.children];if(it.u){n.href=it.u;n.target='_blank';n.rel='noopener'}else{n.type='button';n.onclick=()=>{tkShow();tkGo()}}
+ n.append(el('b','',it.k),it.t);if(it.s&&it.t.length+it.s.length<76)n.append(el('small','',it.s));was.slice(0,-1).forEach(e=>e.remove());const o=was.pop();h.append(n);
+ if(!moves()){o?.remove();return}
+ if(o){o.style.pointerEvents='none';const a=o.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-9px)',filter:'blur(5px)'}],{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),500)}
+ n.animate([{opacity:0,transform:'translateY(11px)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:o?210:0,easing:EZ,fill:'backwards'})}
+function tkGo(){clearInterval(tkT);tkT=setInterval(()=>{if(document.hidden||at0!=='home'||scrollY>220||document.querySelector('dialog[open]')||$('tick').matches(':focus-within,:hover:active'))return;tkShow()},7000)}
+let tkOn=false;function tkStart(){if(tkOn||!ready||!(P.income>0))return;tkOn=true;setTimeout(()=>{tkShow();tkGo()},450);const get=()=>news().then(n=>{if(n?.length)tkN=n}).catch(()=>{});get();document.addEventListener('visibilitychange',()=>{if(!document.hidden)get()})}
 function recOcc(r,from,to){const out=[],a=at(from);for(let y=a.getFullYear(),m=a.getMonth(),k=0;k<15;k++,m++){const dim=new Date(y,m+1,0).getDate(),d=day(new Date(y,m,Math.min(r.d,dim)));if(d>=to)break;if(d>=from)out.push(d)}return out}
 function recLogged(r,d){const near=x=>Math.abs(x.amt-r.amt)<.01&&Math.abs(+at(x.day)-+at(d))<=3*864e5&&(x.what===r.name||x.note===r.name||(x.what===r.cat&&!x.rid));return L.some(x=>(x.rid===r.id&&x.day===d)||near(x))}
 function recUp(cur,n){const t=day(),f=t>cur?t:cur;let s=0;for(const r of P.rec||[])for(const d of recOcc(r,f>r.since?f:r.since,n))if(!recLogged(r,d))s+=r.amt;return s}
@@ -840,7 +910,7 @@ let srtS=false;function srtAuto(){if(srtS||!ready||!L.length)return;srtS=true;tr
 let srtId='';function srtDraw(){srtAuto();const a=L.filter(x=>x.what==='Nic/weed').sort((p,q)=>q.ts-p.ts);$('srt').hidden=!a.length;
  $('srtl').replaceChildren(...a.slice(0,6).map(x=>{const d=el('div','srow'),s=el('span'),btn=(t,f,c)=>{const b=el('button',c||'',t);b.type='button';b.onclick=()=>{if(ready)f()};return b};
   s.append(el('b','num',usd(x.amt,x.amt%1?2:0)),el('small','',nice(x.day)+(x.note?' \u00b7 '+x.note:'')));
-  const mv=v=>{note('Moved '+usd(x.amt,2)+' to '+v,{k:'drop',x:clone(x)});add({...x,what:v});toast(usd(x.amt,2)+' moved to '+v,true);navigator.vibrate?.(8)};
+  const mv=v=>{note('Moved '+usd(x.amt,2)+' to '+v,{k:'drop',x:clone(x)});add({...x,what:v});toast(usd(x.amt,2)+' moved to '+v,true);buzz(8)};
   if(srtId!==x.id){d.append(s,btn('Nicotine',()=>mv('Nicotine')),btn('Weed',()=>mv('Weed')),btn('Both',()=>{srtId=x.id;srtDraw();$('srt-a').focus()}));return d}
   const i=el('input');i.id='srt-a';i.inputMode='decimal';i.autocomplete='off';i.placeholder='$ on weed';i.setAttribute('aria-label','How much of '+usd(x.amt,2)+' was weed');
   const go=()=>{const w=read('srt-a');if(!(w>0&&w<x.amt)){i.value='';i.placeholder='Under '+usd(x.amt,x.amt%1?2:0);i.focus();return}
@@ -860,7 +930,7 @@ $('f-bill').onsubmit=e=>{e.preventDefault();const n=$('bi-n').value.trim().slice
 $('bi-del').onclick=()=>{if(!eb)return;const n=eb.name;change({...P,rec:(P.rec||[]).filter(x=>x.id!==eb.id)},'Removed bill '+n);$('d-bill').close()};
 function favDraw(){const now=Date.now(),m=new Map;for(const x of L)if(x.ts<=now&&x.ts>now-60*864e5&&!x.rid&&!x.until&&x.what&&x.what!=='Nic/weed'){const k=x.what+'|'+x.amt,o=m.get(k)||{what:x.what,amt:x.amt,n:0,t:0};o.n++;o.t=Math.max(o.t,x.ts);m.set(k,o)}
  const a=[...m.values()].sort((p,q)=>q.n-p.n||q.t-p.t).slice(0,5);$('fav').hidden=!a.length;
- $('fav').replaceChildren(...a.map(o=>{const b=el('button');b.type='button';b.append(el('span','',o.what),el('b','num',usd(o.amt,o.amt%1?2:0)));b.onclick=()=>{if(!ready)return;const ts=Date.now(),sp=withA({id:'s'+ts+Math.random().toString(36).slice(2,6),amt:o.amt,what:o.what,ts,day:eff()});add(sp);setAcc('');note('Added '+named(sp),{k:'add',x:sp});toast('Logged '+named(sp)+accT(sp),true);navigator.vibrate?.(12)};return b}))}
+ $('fav').replaceChildren(...a.map(o=>{const b=el('button');b.type='button';b.append(el('span','',o.what),el('b','num',usd(o.amt,o.amt%1?2:0)));b.onclick=()=>{if(!ready)return;const ts=Date.now(),sp=withA({id:'s'+ts+Math.random().toString(36).slice(2,6),amt:o.amt,what:o.what,ts,day:eff()});add(sp);setAcc('');note('Added '+named(sp),{k:'add',x:sp});toast('Logged '+named(sp)+accT(sp),true);buzz(12)};return b}))}
 function insDraw(){if(!ready)return;const c=calc(),D=864e5,now=Date.now(),t0=+at(day()),sumR=(a,b)=>L.filter(x=>x.ts>=a&&x.ts<b&&x.ts<=now).reduce((s,x)=>s+x.amt,0);
  const w1=sumR(t0-6*D,t0+D),w0=sumR(t0-13*D,t0-6*D);countTo($('i-wk'),Math.round(w1));const dl=w0?Math.round((w1-w0)/w0*100):null;$('i-wkd').textContent=dl==null?'':(dl>0?'+':'')+dl+'% vs the week before';$('i-wkd').className='delta '+(dl>0?'up':'dn');
  const pl=Math.max(1,Math.round((at(c.n)-at(c.cur))/D)),per=c.lim/pl;const sk=L.filter(x=>isStk(x)&&x.ts>=t0-6*D&&x.ts<t0+D).reduce((s,x)=>s+x.amt,0);$('i-wks').textContent=(sk?usd(Math.round(sk))+' of that is a stock-up. ':'')+'Your limit works out to about '+usd(Math.round(per*7))+' a week.';
@@ -873,19 +943,19 @@ function insDraw(){if(!ready)return;const c=calc(),D=864e5,now=Date.now(),t0=+at
  $('i-tl').replaceChildren(...(g.length?g.slice(0,5).map(([k,v])=>{const d=el('div','tl'),r=el('div','row'),b=el('i');b.style.width=(v/tot*100)+'%';r.append(el('span','',k),el('b','num',usd(v,v%1?2:0)+' \u00b7 '+Math.round(v/tot*100)+'%'));d.append(r,b);return d}):[el('p','mut','Nothing logged this pay period yet.')]));
  const big=L.filter(x=>x.day>=c.cur&&x.day<c.n).sort((a,b)=>b.amt-a.amt)[0];$('i-big').textContent=big?'Biggest: '+named(big)+', '+nice(big.day):'';
  const pct=Math.max(0,Math.min(100,c.worth/P.goal*100));$('i-rf').setAttribute('stroke-dasharray',pct+' 100');$('i-gp').textContent=Math.round(pct)+'%';const hit=c.rows.find(x=>x[1]>=P.goal);$('i-gs').textContent=usd(Math.round(c.worth))+' of '+usd(P.goal)+(hit?'. On pace for '+nice(hit[0])+'.':'.')}
-$('lmore').onclick=()=>$('spend').classList.toggle('more');$('spend').addEventListener('submit',()=>setTimeout(()=>{if(!$('amt').value)$('spend').classList.remove('more')}));
+$('lmore').onclick=()=>{const a=[...$('spend').children,...$('v-home').children],m=tops(a);$('spend').classList.toggle('more');settle(a,m);if(moves())for(const e of[$('ld'),$('wbox')])if(e.getClientRects().length)e.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:420,easing:EZ})};$('spend').addEventListener('submit',()=>setTimeout(()=>{if(!$('amt').value)$('spend').classList.remove('more')}));
 $('sq').addEventListener('input',()=>{window.SQ=$('sq').value.trim().toLowerCase();draw()});
 {let s=null;const lg=$('log');lg.addEventListener('touchstart',e=>{const li=e.target.closest('li');if(!li||e.touches.length>1||e.target.closest('.x'))return;s={li,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,h:null}},{passive:true});
  lg.addEventListener('touchmove',e=>{if(!s)return;const dx=e.touches[0].clientX-s.x,dy=e.touches[0].clientY-s.y;if(s.h==null&&(Math.abs(dx)>8||Math.abs(dy)>8))s.h=Math.abs(dx)>Math.abs(dy);if(!s.h)return;s.dx=Math.min(0,dx);s.li.style.transition='none';s.li.style.transform='translateX('+s.dx+'px)';s.li.classList.toggle('del',s.dx<-90)},{passive:true});
- lg.addEventListener('touchend',()=>{if(!s)return;const li=s.li,dx=s.dx;s=null;li.style.transition='';if(dx<-90){li.dataset.sw='1';li.style.transform='translateX(-110%)';const x=L.find(y=>y.id===li.dataset.id);setTimeout(()=>{if(x){drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)});toast('Removed '+named(x),true);navigator.vibrate?.(15)}},180)}else{li.style.transform='';li.classList.remove('del');if(dx<-8)li.dataset.sw='1'}},{passive:true});
+ lg.addEventListener('touchend',()=>{if(!s)return;const li=s.li,dx=s.dx;s=null;li.style.transition='';if(dx<-90){li.dataset.sw='1';li.style.transform='translateX(-110%)';const x=L.find(y=>y.id===li.dataset.id);setTimeout(()=>{if(x){drop(x);note('Removed '+named(x),{k:'drop',x:clone(x)});toast('Removed '+named(x),true);buzz(15)}},180)}else{li.style.transform='';li.classList.remove('del');if(dx<-8)li.dataset.sw='1'}},{passive:true});
  lg.addEventListener('click',e=>{const li=e.target.closest('li');if(li&&li.dataset.sw){delete li.dataset.sw;e.stopPropagation();e.preventDefault()}},true)}
 {$('v-ins').append($('st'));const pc=$('pw').closest('section');pc.id='c-pie';pc.querySelector('h2').textContent='Spending by category';$('g').closest('section').after(pc);$('v-home').append($('rm-mini'));const tl=el('div','hometiles');$('nwc').before(tl);tl.append($('nwc'),$('nb'));$('hc').hidden=true}
 {const pb=el('button','','Categories');pb.id='m-pie';pb.type='button';pb.setAttribute('aria-pressed','false');$('m-spend').after(pb);
  const gc=$('g').closest('section'),pc=$('c-pie');pc.hidden=true;pc.querySelector('h2').textContent='Spending this check';
  const setPie=on=>{gc.hidden=on;pc.hidden=!on;pb.setAttribute('aria-pressed',on);if(on){for(const k of['worth','spend','nb'])$('m-'+k).setAttribute('aria-pressed','false');pie();pc.classList.remove('pin');void pc.offsetWidth;pc.classList.add('pin')}};
  pb.onclick=()=>setPie(true);
- for(const k of['worth','spend','nb']){const b=$('m-'+k),f=b.onclick;b.onclick=()=>{setPie(false);f()}}}
-draw();$('v-home').append($('rm-mini'));
+ for(const k of['worth','spend','nb']){const b=$('m-'+k),f=b.onclick;b.onclick=()=>{setPie(false);f();sweep()}}new MutationObserver(()=>moveSeg()).observe(document.querySelector('.seg'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});addEventListener('resize',()=>moveSeg(true))}
+draw();$('v-home').append($('rm-mini'));enter($('v-home'),0,16,45);
 {pill=el('span');pill.id='tabpill';pill.setAttribute('aria-hidden','true');$('tabs').prepend(pill);requestAnimationFrame(()=>movePill(true));addEventListener('resize',()=>movePill(true));if(document.fonts)document.fonts.ready.then(()=>movePill(true))}start();document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 }</script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
